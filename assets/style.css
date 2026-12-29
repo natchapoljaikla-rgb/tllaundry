@@ -76,3 +76,15 @@ p, li { font-weight: 400; }
 .model-chip-list{display:flex;flex-wrap:wrap;gap:8px}
 .model-chip{display:inline-flex;align-items:center;padding:6px 11px;border:1px solid #cfe0ef;border-radius:6px;background:#f4f8fc;color:#123e68;font-size:14px;font-weight:600;line-height:1.4}
 @media(max-width:650px){.model-family-grid{grid-template-columns:1fr}}
+
+/* Linked model chips and model detail pages */
+a.model-chip{cursor:pointer;text-decoration:none;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+a.model-chip:hover{background:#e2f0fc;border-color:#80b8e6;transform:translateY(-1px);color:#073c70}
+.model-detail-grid{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(0,1.1fr);gap:34px;align-items:start}
+.model-detail-image{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}
+.model-detail-image img{display:block;width:100%;height:360px;object-fit:contain;background:#f5f8fb}
+.model-detail-copy h2{margin:8px 0 12px}
+.model-detail-copy h3{margin:24px 0 8px;color:#0b4b91}
+.model-detail-copy li{margin:7px 0;color:#53677e}
+.model-detail-copy .notice{margin:20px 0}
+@media(max-width:760px){.model-detail-grid{grid-template-columns:1fr}.model-detail-image img{height:260px}}
