@@ -62,6 +62,95 @@ table.spec td{font-size:15px;padding:12px 14px}
  table.spec th,table.spec td{font-size:14px;padding:11px 12px}
  table.spec caption{font-size:17px}
 }
+
+/* FEATURE & BENEFITS layout refinement */
+.feature-panel{
+  width:100%;
+  max-width:1320px;
+  box-sizing:border-box;
+  margin:46px auto 12px;
+  padding:0 26px;
+}
+.feature-panel .spec-heading{
+  max-width:100%;
+  margin:0 0 22px;
+  padding:0 0 16px;
+  border-bottom:1px solid #dce8f1;
+}
+.feature-panel .spec-heading h3{
+  font-size:clamp(25px,2.2vw,32px);
+  line-height:1.4;
+  color:#082f58;
+  margin:0 0 8px;
+  letter-spacing:-.25px;
+}
+.feature-panel .spec-heading p{
+  font-size:16px;
+  line-height:1.75;
+  margin:0;
+}
+.feature-panel .info-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
+  align-items:stretch;
+}
+.feature-panel .info-card{
+  min-width:0;
+  height:100%;
+  box-sizing:border-box;
+  padding:25px 25px 23px;
+  border:1px solid #d9e6f0;
+  border-radius:15px;
+  background:linear-gradient(180deg,#fff 0%,#fbfdff 100%);
+  box-shadow:0 8px 24px rgba(8,45,85,.055);
+}
+.feature-panel .info-card h3{
+  font-size:20px;
+  line-height:1.5;
+  color:#0b4779;
+  margin:0 0 14px;
+  padding-bottom:12px;
+  border-bottom:2px solid #e7f2f9;
+}
+.feature-panel .info-card ul{
+  margin:0;
+  padding-left:21px;
+}
+.feature-panel .info-card li{
+  font-size:15.5px;
+  line-height:1.85;
+  color:#52677c;
+  padding-left:3px;
+  margin:0 0 8px;
+}
+.feature-panel .info-card li::marker{color:#168bc8}
+.feature-panel .info-card p{
+  font-size:15px;
+  line-height:1.8;
+  color:#536b80;
+  margin:14px 0 0;
+}
+.feature-panel .info-card b{color:#124d7b}
+.feature-panel .catalog-note{
+  padding:12px 14px;
+  background:#f0f7fc;
+  border-radius:8px;
+  line-height:1.75;
+}
+@media(max-width:1050px){
+ .feature-panel{padding:0 20px}
+ .feature-panel .info-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+}
+@media(max-width:640px){
+ .feature-panel{margin-top:34px;padding:0 16px}
+ .feature-panel .spec-heading h3{font-size:23px}
+ .feature-panel .spec-heading p{font-size:14px}
+ .feature-panel .info-grid{grid-template-columns:1fr;gap:14px}
+ .feature-panel .info-card{padding:20px}
+ .feature-panel .info-card h3{font-size:19px}
+ .feature-panel .info-card li,.feature-panel .info-card p{font-size:15px;line-height:1.85}
+}
 </style></head><body>
 <div class="top"><div class="wrap"><span>TL LAUNDRY · 092-276-5002</span><span>LINE: @tllaundry</span></div></div>
 <header class="header"><div class="wrap nav"><a class="brand" href="index.html">TL LAUNDRY<small>INDUSTRIAL LAUNDRY EQUIPMENT</small></a><nav class="links"><a href="solutions.html">โซลูชัน</a><a href="primus.html">Primus</a><a href="industrial-washer.html">เครื่องซัก</a><a href="industrial-dryer.html">เครื่องอบ</a><a href="industrial-ironer.html">เครื่องรีด</a><a href="projects.html">โครงการ</a><a href="about.html">เกี่ยวกับเรา</a><a href="contact.html">ติดต่อ</a><a class="lang" href="../en/primus.html">EN</a></nav></div></header>
