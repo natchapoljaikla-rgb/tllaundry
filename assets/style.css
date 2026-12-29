@@ -68,3 +68,11 @@ p, li { font-weight: 400; }
 .washer-family p{margin:0;color:#53677e}
 .washer-family .model-list{margin-top:auto;padding-top:10px;border-top:1px solid #e5edf5;font-size:14px;line-height:1.8}
 @media(max-width:650px){.washer-family-grid{grid-template-columns:1fr}.washer-family>img{height:210px}}
+
+/* Complete Primus model catalogue */
+.model-family-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+.model-family{display:flex;flex-direction:column;gap:10px}
+.model-family h3{margin:0;color:#0b4b91}
+.model-chip-list{display:flex;flex-wrap:wrap;gap:8px}
+.model-chip{display:inline-flex;align-items:center;padding:6px 11px;border:1px solid #cfe0ef;border-radius:6px;background:#f4f8fc;color:#123e68;font-size:14px;font-weight:600;line-height:1.4}
+@media(max-width:650px){.model-family-grid{grid-template-columns:1fr}}
