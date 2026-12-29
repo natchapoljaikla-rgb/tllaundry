@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://jane.github.io/tllaundry/sitemap.xml
+
+Sitemap: https://natchapoljaikla-rgb.github.io/tllaundry/sitemap.xml
