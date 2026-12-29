@@ -1,5 +1,111 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://jane.github.io/tllaundry/th/</loc><xhtml:link rel="alternate" hreflang="th" href="https://jane.github.io/tllaundry/th/"/><xhtml:link rel="alternate" hreflang="en" href="https://jane.github.io/tllaundry/en/"/></url>
-  <url><loc>https://jane.github.io/tllaundry/en/</loc><xhtml:link rel="alternate" hreflang="th" href="https://jane.github.io/tllaundry/th/"/><xhtml:link rel="alternate" hreflang="en" href="https://jane.github.io/tllaundry/en/"/></url>
+  <url>
+    <loc>https://natchapoljaikla-rgb.github.io/tllaundry/th/</loc>
+    <xhtml:link rel="alternate" hreflang="th" href="https://natchapoljaikla-rgb.github.io/tllaundry/th/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/"/>
+  </url>
+  <url>
+    <loc>https://natchapoljaikla-rgb.github.io/tllaundry/en/</loc>
+    <xhtml:link rel="alternate" hreflang="th" href="https://natchapoljaikla-rgb.github.io/tllaundry/th/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/"/>
+  </url>
+  <url>
+    <loc>https://natchapoljaikla-rgb.github.io/tllaundry/th/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="th" href="https://natchapoljaikla-rgb.github.io/tllaundry/th/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/about.html"/>
+  </url>
+  <url>
+    <loc>https://natchapoljaikla-rgb.github.io/tllaundry/en/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="th" href="https://natchapoljaikla-rgb.github.io/tllaundry/th/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/about.html"/>
+  </url>
+  <url>
+    <loc>https://natchapoljaikla-rgb.github.io/tllaundry/th/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="th" href="https://natchapoljaikla-rgb.github.io/tllaundry/th/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/contact.html"/>
+  </url>
+  <url>
+    <loc>https://natchapoljaikla-rgb.github.io/tllaundry/en/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="th" href="https://natchapoljaikla-rgb.github.io/tllaundry/th/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/contact.html"/>
+  </url>
+  <url>
+    <loc>https://natchapoljaikla-rgb.github.io/tllaundry/th/industrial-dryer.html</loc>
+    <xhtml:link rel="alternate" hreflang="th" href="https://natchapoljaikla-rgb.github.io/tllaundry/th/industrial-dryer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/industrial-dryer.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/industrial-dryer.html"/>
+  </url>
+  <url>
+    <loc>https://natchapoljaikla-rgb.github.io/tllaundry/en/industrial-dryer.html</loc>
+    <xhtml:link rel="alternate" hreflang="th" href="https://natchapoljaikla-rgb.github.io/tllaundry/th/industrial-dryer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/industrial-dryer.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/industrial-dryer.html"/>
+  </url>
+  <url>
+    <loc>https://natchapoljaikla-rgb.github.io/tllaundry/th/industrial-ironer.html</loc>
+    <xhtml:link rel="alternate" hreflang="th" href="https://natchapoljaikla-rgb.github.io/tllaundry/th/industrial-ironer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/industrial-ironer.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/industrial-ironer.html"/>
+  </url>
+  <url>
+    <loc>https://natchapoljaikla-rgb.github.io/tllaundry/en/industrial-ironer.html</loc>
+    <xhtml:link rel="alternate" hreflang="th" href="https://natchapoljaikla-rgb.github.io/tllaundry/th/industrial-ironer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/industrial-ironer.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/industrial-ironer.html"/>
+  </url>
+  <url>
+    <loc>https://natchapoljaikla-rgb.github.io/tllaundry/th/industrial-washer.html</loc>
+    <xhtml:link rel="alternate" hreflang="th" href="https://natchapoljaikla-rgb.github.io/tllaundry/th/industrial-washer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/industrial-washer.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/industrial-washer.html"/>
+  </url>
+  <url>
+    <loc>https://natchapoljaikla-rgb.github.io/tllaundry/en/industrial-washer.html</loc>
+    <xhtml:link rel="alternate" hreflang="th" href="https://natchapoljaikla-rgb.github.io/tllaundry/th/industrial-washer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/industrial-washer.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/industrial-washer.html"/>
+  </url>
+  <url>
+    <loc>https://natchapoljaikla-rgb.github.io/tllaundry/th/primus.html</loc>
+    <xhtml:link rel="alternate" hreflang="th" href="https://natchapoljaikla-rgb.github.io/tllaundry/th/primus.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/primus.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/primus.html"/>
+  </url>
+  <url>
+    <loc>https://natchapoljaikla-rgb.github.io/tllaundry/en/primus.html</loc>
+    <xhtml:link rel="alternate" hreflang="th" href="https://natchapoljaikla-rgb.github.io/tllaundry/th/primus.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/primus.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/primus.html"/>
+  </url>
+  <url>
+    <loc>https://natchapoljaikla-rgb.github.io/tllaundry/th/projects.html</loc>
+    <xhtml:link rel="alternate" hreflang="th" href="https://natchapoljaikla-rgb.github.io/tllaundry/th/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/projects.html"/>
+  </url>
+  <url>
+    <loc>https://natchapoljaikla-rgb.github.io/tllaundry/en/projects.html</loc>
+    <xhtml:link rel="alternate" hreflang="th" href="https://natchapoljaikla-rgb.github.io/tllaundry/th/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/projects.html"/>
+  </url>
+  <url>
+    <loc>https://natchapoljaikla-rgb.github.io/tllaundry/th/solutions.html</loc>
+    <xhtml:link rel="alternate" hreflang="th" href="https://natchapoljaikla-rgb.github.io/tllaundry/th/solutions.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/solutions.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/solutions.html"/>
+  </url>
+  <url>
+    <loc>https://natchapoljaikla-rgb.github.io/tllaundry/en/solutions.html</loc>
+    <xhtml:link rel="alternate" hreflang="th" href="https://natchapoljaikla-rgb.github.io/tllaundry/th/solutions.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/solutions.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natchapoljaikla-rgb.github.io/tllaundry/en/solutions.html"/>
+  </url>
 </urlset>
