@@ -15,7 +15,7 @@ create table if not exists private.allowed_users (
 revoke all on private.allowed_users from public, anon, authenticated;
 
 insert into private.allowed_users(email, note)
-values ('natchapol.jaikla@gmail.com', 'Initial dashboard owner')
+values ('APPROVED_LOGIN_EMAIL', 'Initial dashboard owner')
 on conflict (email) do update set is_active = true;
 
 create or replace function private.is_allowed_customer_user()
