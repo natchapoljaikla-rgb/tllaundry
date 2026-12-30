@@ -39,7 +39,7 @@ main{padding:30px 0 60px}.intro{display:flex;justify-content:space-between;align
    <select id="sort"><option value="sales">ยอดซื้อสูงสุด</option><option value="recent">วันที่เปิดบิลล่าสุด</option><option value="name">ชื่อลูกค้า A–Z</option></select>
    <button class="secondary" id="clear">ล้างตัวกรอง</button>
    <button id="upload">นำเข้าไฟล์ข้อมูล</button>
-   <input id="file" type="file" accept=".json,.csv,.txt" hidden>
+   <input id="file" type="file" accept=".xlsx,.xls,.json,.csv,.txt" hidden>
   </div>
   <div class="table-wrap">
    <table><thead><tr><th>รหัสลูกค้า</th><th>ชื่อลูกค้า</th><th>จังหวัด</th><th>จำนวนบิล</th><th>เปิดบิลล่าสุด</th><th>ยอดซื้อสะสม</th><th></th></tr></thead><tbody id="rows"><tr><td colspan="7" class="empty">ยังไม่มีข้อมูล กรุณานำเข้าไฟล์ JSON หรือ CSV เพื่อเริ่มต้น</td></tr></tbody></table>
@@ -48,6 +48,7 @@ main{padding:30px 0 60px}.intro{display:flex;justify-content:space-between;align
  </section>
 </main>
 <div class="modal-bg" id="modal"><div class="modal"><div class="modal-head"><div><h2 id="modalName">รายละเอียดลูกค้า</h2><p id="modalCode"></p></div><button class="close" id="close">×</button></div><div class="modal-body" id="modalBody"></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 let customers=[];
@@ -98,7 +99,7 @@ function showCustomer(c){if(!c)return;$('modalName').textContent=c.name;$('modal
 $('q').addEventListener('input',render);$('province').addEventListener('change',render);$('sort').addEventListener('change',render);
 $('clear').addEventListener('click',()=>{$('q').value='';$('province').value='';$('sort').value='sales';render()});
 $('upload').addEventListener('click',()=>$('file').click());
-$('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{let text=await f.text(),raw;if(f.name.toLowerCase().endsWith('.csv')){const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean),headers=parseCSV(lines.shift());raw=lines.map(line=>Object.fromEntries(parseCSV(line).map((v,i)=>[headers[i],v])))}else raw=JSON.parse(text);customers=normalize(raw);updateProvinces();render();document.querySelector('.notice').innerHTML='<b>นำเข้าข้อมูลแล้ว:</b> '+num(customers.length)+' รายชื่อลูกค้า ระบบคำนวณยอดจากข้อมูลในไฟล์ที่อัปโหลดบนเบราว์เซอร์นี้';}catch(err){alert('ไม่สามารถอ่านไฟล์ได้: '+err.message)}e.target.value=''});
+$('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{let raw;if(/\\.xlsx?$/i.test(f.name)){if(!window.XLSX)throw Error('โหลดตัวอ่าน Excel ไม่สำเร็จ กรุณาลองใหม่');const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true});const ws=wb.Sheets['DATA COM'];if(!ws)throw Error('ไม่พบชีต DATA COM ในไฟล์');const rows=XLSX.utils.sheet_to_json(ws,{defval:''});raw=rows.map(r=>{const iv=String(r['IV no']||'');const d=r['วันที่เปิดIV'];let date='';if(d){const dt=d instanceof Date?d:new Date(d);if(!isNaN(dt)){const yy=/^[A-Z]{2}(\\d{2})/.exec(iv);date=String(dt.getDate()).padStart(2,'0')+'/'+String(dt.getMonth()+1).padStart(2,'0')+'/'+(2500+Number(yy?yy[1]:String(dt.getFullYear()).slice(-2)));}}return {customer_code:r['รหัสลูกค้า'],customer_name:r['ซื่อลูกค้า'],bill_date:date,invoice_no:iv,product_code:r['รหัสสินค้า'],product_name:r['รายการ'],quantity:r['จำนวน'],line_total:r['ราคารวม']||r['Total']};});}else{const txt=await f.text();if(f.name.toLowerCase().endsWith('.csv')){const lines=txt.replace(/^\\uFEFF/,'').split(/\\r?\\n/).filter(Boolean),headers=parseCSV(lines.shift());raw=lines.map(line=>Object.fromEntries(parseCSV(line).map((v,i)=>[headers[i],v])))}else raw=JSON.parse(txt)}customers=normalize(raw);updateProvinces();render();document.querySelector('.notice').innerHTML='<b>นำเข้าข้อมูลแล้ว:</b> '+num(customers.length)+' รายชื่อลูกค้า จากฐานข้อมูลที่เลือก';}catch(err){alert('ไม่สามารถอ่านไฟล์ได้: '+err.message)}e.target.value=''});
 function parseCSV(line){const out=[];let s='',q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'&&line[i+1]==='"'&&q){s+='"';i++}else if(c==='"')q=!q;else if(c===','&&!q){out.push(s.trim());s=''}else s+=c}out.push(s.trim());return out}
 $('close').addEventListener('click',()=>$('modal').classList.remove('open'));$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').classList.remove('open')});
 render();
