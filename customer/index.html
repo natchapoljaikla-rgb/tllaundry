@@ -135,7 +135,8 @@ function normalize(raw){
  const map=new Map();
  for(const r of root){
   if(!r||typeof r!=='object')continue;
-  const code=clean(first(r,['customer_code','customerCode','code','customer_ref','Customer Ref','รหัสลูกค้า','รหัส']));
+  const sourceCode=clean(first(r,['customer_code','customerCode','code','customer_ref','Customer Ref','รหัสลูกค้า','รหัส']));
+  const code=sourceCode==='A-0196'?'A-0206':sourceCode;
   const name=clean(first(r,['customer_name','customerName','name','customer','Customer','ชื่อลูกค้า','ชื่อลูกค้า/บริษัท']));
   if(!code&&!name)continue;
   const key=(code||name).toLowerCase();
