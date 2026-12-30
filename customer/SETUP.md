@@ -1,68 +1,50 @@
-# ตั้งค่าฐานข้อมูลถาวร TL LAUNDRY
+# TL LAUNDRY Customer Dashboard — Supabase setup
 
-ระบบนี้ใช้ Supabase (Postgres + Auth) เป็นฐานข้อมูลออนไลน์
-ตัวเว็บไซต์ไม่เก็บข้อมูลลูกค้าใน GitHub และผู้ใช้ที่ยังไม่เข้าสู่ระบบจะอ่านข้อมูลไม่ได้
+## Existing project
+- Project: `tl-laundry-customer`
+- Region: Singapore (`ap-southeast-1`)
+- Plan: Supabase Free
+- Project URL: `https://oabqkrveicfhytahzseh.supabase.co`
+- Dashboard: https://supabase.com/dashboard/project/oabqkrveicfhytahzseh
+- Web app: https://natchapoljaikla-rgb.github.io/tllaundry/customer/
 
-## A. สร้างฐานข้อมูล (ทำครั้งเดียว)
+The public website already has the Project URL and **publishable** key in `config.js`.
+Only a publishable key is present there. Never add a Secret key or `service_role` key to any public GitHub file.
 
-1. สร้างโปรเจกต์ Supabase ในบัญชีที่องค์กรอนุญาตให้ใช้
-2. ไปที่ SQL Editor แล้วเปิดไฟล์ \`supabase-schema.sql\` จากโฟลเดอร์นี้ คัดลอกทั้งหมดไป Run
-3. ไปที่ Authentication > Users แล้วเพิ่มผู้ใช้ที่ได้รับอนุญาต โดยกำหนดอีเมลและรหัสผ่านให้ผู้ใช้นั้น
-4. ปิดการสมัครสมาชิกสาธารณะ (Disable sign-ups) ใน Authentication settings เพื่อไม่ให้คนทั่วไปสร้างบัญชีเอง
-5. ไปที่ Project Settings > API Keys คัดลอก:
-   - Project URL
-   - Publishable key (ขึ้นต้นด้วย \`sb_publishable_\` หรือใช้ anon key ของโปรเจกต์เก่า)
+## Remaining first-time account step
+The Auth account is not created yet. In Supabase Dashboard:
+1. Open **Authentication → Users**.
+2. Choose **Add user** and create the owner account using the approved email already listed in `private.allowed_users`.
+3. Set a password, then open the dashboard URL above and sign in.
 
-## B. ตั้งค่าเว็บไซต์
+Public sign-ups should remain disabled. The database checks the signed-in email against the private allowlist; other authenticated accounts cannot read or change customer data.
 
-เปิดไฟล์ \`config.js\` แล้วใส่ค่า:
+## Import the first Excel file
+1. Sign in to the customer dashboard.
+2. Choose **อัปเดตจาก Excel** and select the source workbook containing the `DATA COM` sheet.
+3. Check the preview totals, then click **ยืนยันอัปเดตฐานข้อมูล**.
+4. Wait for the completion message. The import history is recorded in `customer_import_runs`.
 
-\`\`\`js
-window.TL_DB_CONFIG = {
-  url: "https://YOUR-PROJECT.supabase.co",
-  publishableKey: "sb_publishable_YOUR_KEY"
-};
-\`\`\`
+The verified workbook currently contains:
+- 608 sales rows
+- 411 invoice numbers
+- Sales before VAT: ฿58,289,717.12
+- VAT: ฿4,063,900.20
+- Total including VAT: ฿62,353,617.32
 
-บันทึกและอัปเดตไฟล์นี้ใน GitHub ที่ \`customer/config.js\`
+Customer code `A-0196` is consolidated into master code `A-0206`.
+The workbook does not contain a province column, so province filtering is not yet included.
 
-**ห้ามใช้ Secret key หรือ service_role key ใน config.js** เพราะคีย์ดังกล่าวข้ามระบบ Row Level Security ได้
+## Ongoing updates
+Re-import the latest workbook through the same dashboard. The importer uses `ITEM IV` as the stable row key and upserts existing records; it adds new rows and updates matching rows without deleting rows omitted from a later file.
 
-## C. นำเข้าฐานข้อมูลครั้งแรก
+## Security model
+- RLS is enabled on both public tables.
+- Anonymous users have no table privileges.
+- Authenticated users must also match the private email allowlist.
+- The allowlist table is in the non-exposed `private` schema.
+- The frontend uses a publishable key only.
+- Never publish passwords, Secret keys, or `service_role` keys.
 
-1. เปิดหน้า Customer Dashboard และเข้าสู่ระบบด้วยบัญชีที่เพิ่มไว้ใน Supabase
-2. กด “อัปเดตจาก Excel” แล้วเลือกไฟล์ Excel ที่มีชีต \`DATA COM\`
-3. ตรวจจำนวนรายการ ใบเปิดบิล และยอดขายรวม VAT ในหน้าตรวจสอบก่อนกดยืนยัน
-4. กดยืนยัน ระบบจะบันทึกลงฐานข้อมูลออนไลน์เป็นชุด ๆ
-
-ฐานข้อมูลต้นทางที่ตรวจไว้มี 608 รายการขาย และ 411 ใบเปิดบิล
-ยอดรวม VAT ของไฟล์ต้นฉบับคือ 62,353,617.32 บาท
-รหัส A-0196 จะถูกรวมไว้ภายใต้รหัสหลัก A-0206 ตอนนำเข้า
-
-## D. อัปเดตข้อมูลในอนาคต
-
-นำเข้า Excel ฉบับล่าสุดในหน้าเดิมได้ตลอดเวลา ระบบใช้ ITEM IV เป็นรหัสรายการสำหรับ upsert:
-- รายการเดิมจะถูกอัปเดต
-- รายการใหม่จะถูกเพิ่ม
-- การนำเข้าไฟล์เดิมซ้ำไม่สร้างแถวซ้ำ
-- ระบบจะไม่ลบรายการเก่าอัตโนมัติ
-
-มีปุ่ม “สำรอง CSV” เพื่อดาวน์โหลดข้อมูลที่อยู่ในฐานข้อมูลไว้ตรวจสอบ/สำรอง
-
-## ขอบเขตข้อมูลของไฟล์ต้นฉบับ
-
-ชีต DATA COM ไม่มีคอลัมน์จังหวัด จึงยังไม่แสดงตัวกรองจังหวัดในหน้านี้
-สามารถเพิ่มข้อมูลจังหวัดจาก Customer Master ในรอบถัดไปได้ โดยไม่กระทบประวัติใบเปิดบิล
-
-## การรักษาความปลอดภัย
-
-- เปิด Row Level Security (RLS) แล้วทั้งสองตาราง
-- ผู้ที่ไม่ได้เข้าสู่ระบบไม่มีสิทธิ์อ่านหรือแก้ไขข้อมูล
-- ให้สิทธิ์เฉพาะ authenticated users ตาม policy
-- Publishable key อยู่ในหน้าเว็บได้เมื่อ RLS ถูกตั้งค่าอย่างถูกต้อง
-- ห้ามเผยแพร่รหัสผ่าน, Secret key หรือ service_role key
-
-อ้างอิง:
-- https://supabase.com/docs/guides/getting-started/api-keys
-- https://supabase.com/docs/guides/database/postgres/row-level-security
-- https://supabase.com/docs/reference/javascript/upsert
+## Cost guard
+Use only the current Free project. Do not create branches, upgrade the plan, or enable paid add-ons. Stop and check before any action that could add recurring cost.
