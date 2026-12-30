@@ -94,7 +94,7 @@ const fmt=n=>new Intl.NumberFormat('th-TH',{style:'currency',currency:'THB',maxi
 const num=n=>new Intl.NumberFormat('th-TH').format(Number(n)||0);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clean=x=>String(x==null?'':x).trim();
-const toNum=x=>{if(x==null||x==='')return 0;if(typeof x==='number')return Number.isFinite(x)?x:0;const n=Number(String(x).replace(/,/g,'').replace(/[()]/g,'').trim());return Number.isFinite(n)?n:0};
+const toNum=x=>{if(x==null||x==='')return 0;if(typeof x==='number')return Number.isFinite(x)?x:0;const s=String(x).replace(/,/g,'').replace(/[()]/g,'').replace(/−/g,'-').replace(/\s+/g,'').trim();const n=Number(s);return Number.isFinite(n)?n:0};
 const isConfigured=()=>window.TL_DB_CONFIG&&/^https:\/\/.+\.supabase\.co$/.test(window.TL_DB_CONFIG.url||'')&&(window.TL_DB_CONFIG.publishableKey||'').length>10&&!String(window.TL_DB_CONFIG.publishableKey).includes('REPLACE_ME');
 
 function dateDisplay(iso){if(!iso)return '—';const p=String(iso).slice(0,10).split('-').map(Number);if(p.length!==3||!p[0])return '—';return new Intl.DateTimeFormat('th-TH',{day:'2-digit',month:'short',year:'numeric'}).format(new Date(p[0],p[1]-1,p[2]));}
