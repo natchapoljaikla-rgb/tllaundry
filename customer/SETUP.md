@@ -12,7 +12,7 @@ The public website already has the Project URL and **publishable** key in `confi
 Only a publishable key is present there. Never add a Secret key or `service_role` key to any public GitHub file.
 
 ## Remaining first-time account step
-The Auth account is not created yet. In Supabase Dashboard:
+The Auth account is not created yet. Use the same approved owner email already stored in the private `allowed_users` table (do not copy that email into public files). In Supabase Dashboard:
 1. Open **Authentication → Users**.
 2. Choose **Add user** and create the owner account using the approved email already listed in `private.allowed_users`.
 3. Set a password, then open the dashboard URL above and sign in.
