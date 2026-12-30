@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jane Top Customer | TL LAUNDRY</title>
+<meta name="description" content="ระบบสรุปประวัติลูกค้า ยอดขาย รายการสินค้า และวันที่เปิดบิลของ TL LAUNDRY">
+<meta name="robots" content="noindex,nofollow">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--navy:#092b4b;--blue:#1266ad;--cyan:#e9f5fc;--ink:#18344d;--muted:#718397;--line:#e1e9ef;--bg:#f4f7fa;--white:#fff;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Thai',sans-serif}button,input,select{font:inherit}a{color:inherit;text-decoration:none}.shell{width:min(1440px,calc(100% - 44px));margin:auto}
+.top{background:#071c32;color:#d5e5f2;font:11px Manrope;padding:9px 0;letter-spacing:.08em}.top .shell{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.top b{color:#fff}
+header{background:#fff;border-bottom:1px solid var(--line)}.head{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font:800 24px Manrope;color:#0b4b83;letter-spacing:-.04em}.brand span{font-size:29px;color:#1682c5}.brand small{display:block;font:600 9px Manrope;letter-spacing:.15em;color:#7d91a2}.tag{background:var(--cyan);color:#1266ad;border-radius:20px;padding:6px 12px;font-size:11px;font-weight:700}
+main{padding:30px 0 60px}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.eyebrow{color:var(--blue);font:800 10px Manrope;letter-spacing:.13em}.intro h1{margin:7px 0 2px;font-size:clamp(27px,3.2vw,38px);line-height:1.25}.intro p{margin:0;color:var(--muted);font-size:13px}.updated{font-size:11px;color:var(--muted);white-space:nowrap}
+.notice{background:#fff;border:1px solid #dce8f0;border-left:4px solid var(--blue);padding:12px 15px;margin:18px 0 20px;font-size:12px;color:#536c81}.notice b{color:#163e60}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.metric{background:#fff;border:1px solid var(--line);border-radius:9px;padding:17px 18px;box-shadow:0 3px 12px #0d31500a}.metric small{color:var(--muted);font-size:11px}.metric strong{display:block;font:800 25px Manrope;color:#0b4777;margin-top:7px}.metric em{font-style:normal;color:#8394a3;font-size:10px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 3px 14px #0d31500a;overflow:hidden}.toolbar{padding:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}.search{flex:1;min-width:220px;position:relative}.search input{width:100%;height:42px;border:1px solid #d8e2ea;border-radius:6px;padding:0 13px 0 38px;outline:none}.search:before{content:'⌕';position:absolute;left:13px;top:5px;color:#7890a3;font-size:23px}.toolbar select,.toolbar button{height:42px;border:1px solid #d8e2ea;border-radius:6px;padding:0 12px;background:#fff;color:#29465e;font-size:12px}.toolbar button{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700;cursor:pointer}.toolbar button.secondary{background:#fff;color:#29465e;border-color:#d8e2ea}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:850px}thead{background:#f7f9fb}th{padding:13px 14px;text-align:left;color:#61778a;font-size:10px;letter-spacing:.03em;font-weight:700;white-space:nowrap;border-bottom:1px solid var(--line)}td{padding:14px;border-bottom:1px solid #edf1f4;font-size:12px;vertical-align:middle}tbody tr:hover{background:#f8fbfd}.code{font:700 11px Manrope;color:#1266ad;white-space:nowrap}.customer{font-weight:700;color:#183b57}.sub{font-size:10px;color:#8192a1;margin-top:3px}.amount{font:700 12px Manrope;white-space:nowrap}.count{background:#eef5fa;color:#316281;padding:4px 8px;border-radius:20px;font:700 10px Manrope}.detail{border:1px solid #cbdbe7;color:#1266ad;background:#fff;padding:6px 10px;border-radius:5px;font-size:11px;cursor:pointer}.empty{text-align:center;padding:36px;color:var(--muted)}.footnote{padding:13px 16px;color:#8293a2;font-size:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.modal-bg{display:none;position:fixed;inset:0;background:#06182bb8;z-index:10;padding:24px;overflow:auto}.modal-bg.open{display:block}.modal{max-width:920px;background:#fff;border-radius:12px;margin:30px auto;overflow:hidden;box-shadow:0 20px 70px #04182b55}.modal-head{background:var(--navy);color:#fff;padding:20px 24px;display:flex;justify-content:space-between;gap:20px;align-items:start}.modal-head h2{margin:0;font-size:21px}.modal-head p{margin:4px 0 0;color:#bbd0df;font-size:11px}.close{border:0;background:#ffffff1c;color:#fff;border-radius:6px;width:34px;height:34px;font-size:20px;cursor:pointer}.modal-body{padding:22px 24px}.profile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}.profile-box{background:#f4f8fb;padding:12px;border-radius:7px}.profile-box small{display:block;color:#7b8d9c;font-size:10px}.profile-box b{font-size:13px}.modal-body h3{font-size:15px;margin:20px 0 9px}.purchase-table{min-width:640px}.purchase-table td,.purchase-table th{padding:10px}.purchase-table td{font-size:11px}.modal-total{display:flex;justify-content:flex-end;gap:30px;padding:15px 4px;font-size:12px}.modal-total b{font:800 18px Manrope;color:#0b4777}
+@media(max-width:800px){.metrics{grid-template-columns:repeat(2,1fr)}.intro{align-items:flex-start;flex-direction:column}.profile-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.shell{width:calc(100% - 26px)}.head{min-height:65px}.brand{font-size:20px}.tag{font-size:9px;padding:5px 8px}.metrics{gap:8px}.metric{padding:13px}.metric strong{font-size:21px}.toolbar{padding:11px}.toolbar select{flex:1;min-width:120px}.modal-bg{padding:8px}.modal{margin:12px auto}.modal-head,.modal-body{padding:17px}.profile-grid{gap:8px}}
+</style></head>
+<body>
+<div class="top"><div class="shell"><span>TL LAUNDRY <b> / CUSTOMER INTELLIGENCE</b></span><span>INTERNAL BUSINESS VIEW · 2026</span></div></div>
+<header><div class="shell head"><a class="brand" href="../th/index.html"><span>TL</span> LAUNDRY<small>JANE TOP CUSTOMER</small></a><span class="tag">CUSTOMER SALES SUMMARY</span></div></header>
+<main class="shell">
+ <div class="intro"><div><div class="eyebrow">CUSTOMER DATABASE / SALES HISTORY</div><h1>Jane Top Customer</h1><p>ภาพรวมลูกค้า ประวัติการซื้อสินค้า และยอดขายสะสมจากข้อมูลเปิดบิล</p></div><div class="updated">มุมมองข้อมูล ณ วันที่ 31 ธันวาคม 2569</div></div>
+ <div class="notice"><b>หมายเหตุข้อมูล:</b> หน้านี้เป็นหน้าแสดงผลสำหรับฐานข้อมูลลูกค้า โดยจะสรุปยอดจากไฟล์ข้อมูลจริงที่นำเข้าเท่านั้น ขณะนี้ยังไม่ได้เชื่อมข้อมูลรายการเปิดบิลเข้ามาในหน้านี้ จึงยังไม่แสดงตัวเลขยอดขายที่คาดเดาขึ้นเอง</div>
+ <section class="metrics">
+  <div class="metric"><small>จำนวนลูกค้า</small><strong id="mCustomers">—</strong><em>รายการลูกค้าที่นำเข้า</em></div>
+  <div class="metric"><small>ยอดขายรวม</small><strong id="mSales">—</strong><em>รวมมูลค่าตามข้อมูลเปิดบิล</em></div>
+  <div class="metric"><small>จำนวนใบเปิดบิล</small><strong id="mBills">—</strong><em>บิลทั้งหมดในฐานข้อมูล</em></div>
+  <div class="metric"><small>จำนวนรายการสินค้า</small><strong id="mItems">—</strong><em>รายการสินค้าในประวัติซื้อ</em></div>
+ </section>
+ <section class="panel">
+  <div class="toolbar">
+   <div class="search"><input id="q" type="search" placeholder="ค้นหาชื่อลูกค้า / รหัสลูกค้า / จังหวัด / สินค้า"></div>
+   <select id="province"><option value="">ทุกจังหวัด</option></select>
+   <select id="sort"><option value="sales">ยอดซื้อสูงสุด</option><option value="recent">วันที่เปิดบิลล่าสุด</option><option value="name">ชื่อลูกค้า A–Z</option></select>
+   <button class="secondary" id="clear">ล้างตัวกรอง</button>
+   <button id="upload">นำเข้าไฟล์ข้อมูล</button>
+   <input id="file" type="file" accept=".json,.csv,.txt" hidden>
+  </div>
+  <div class="table-wrap">
+   <table><thead><tr><th>รหัสลูกค้า</th><th>ชื่อลูกค้า</th><th>จังหวัด</th><th>จำนวนบิล</th><th>เปิดบิลล่าสุด</th><th>ยอดซื้อสะสม</th><th></th></tr></thead><tbody id="rows"><tr><td colspan="7" class="empty">ยังไม่มีข้อมูล กรุณานำเข้าไฟล์ JSON หรือ CSV เพื่อเริ่มต้น</td></tr></tbody></table>
+  </div>
+  <div class="footnote"><span id="resultCount">แสดง 0 รายการ</span><span>เรียงวันที่ล่าสุดแบบ วัน / เดือน / ปี</span></div>
+ </section>
+</main>
+<div class="modal-bg" id="modal"><div class="modal"><div class="modal-head"><div><h2 id="modalName">รายละเอียดลูกค้า</h2><p id="modalCode"></p></div><button class="close" id="close">×</button></div><div class="modal-body" id="modalBody"></div></div></div>
+<script>
+const $=id=>document.getElementById(id);
+let customers=[];
+const fmt=n=>new Intl.NumberFormat('th-TH',{style:'currency',currency:'THB',maximumFractionDigits:2}).format(Number(n)||0);
+const num=n=>new Intl.NumberFormat('th-TH').format(Number(n)||0);
+function dateVal(x){if(!x)return 0;let s=String(x).trim();let m=s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/);if(m){let y=+m[3];if(y<100)y+=2000;if(y>2400)y-=543;return new Date(y,+m[2]-1,+m[1]).getTime()||0}let d=new Date(s);if(!isNaN(d))return d.getTime();return 0}
+function dateText(x){if(!x)return '—';let d=dateVal(x);if(!d)return String(x);let dt=new Date(d);return new Intl.DateTimeFormat('th-TH',{day:'2-digit',month:'2-digit',year:'numeric'}).format(dt)}
+function cleanStr(x){return String(x??'').trim()}
+function first(o,keys){for(const k of keys){if(o&&o[k]!=null&&o[k]!=='')return o[k]}return ''}
+function normalize(raw){
+ const root=Array.isArray(raw)?raw:(raw.customers||raw.data||raw.clients||raw.records||raw.items||[]);
+ if(!Array.isArray(root))throw Error('ไม่พบรายการข้อมูลลูกค้าในไฟล์');
+ const map=new Map();
+ for(const r of root){
+  if(!r||typeof r!=='object')continue;
+  const code=cleanStr(first(r,['customer_code','customerCode','code','customer_ref','Customer Ref','รหัสลูกค้า','รหัส']));
+  const name=cleanStr(first(r,['customer_name','customerName','name','customer','Customer','ชื่อลูกค้า','ชื่อลูกค้า/บริษัท']));
+  if(!code&&!name)continue;
+  const key=(code||name).toLowerCase();
+  if(!map.has(key))map.set(key,{code:code||'—',name:name||'ไม่ระบุชื่อลูกค้า',province:cleanStr(first(r,['province','จังหวัด','Province'])),address:cleanStr(first(r,['address','ที่อยู่'])),bills:[],items:[],sales:0,last:''});
+  const c=map.get(key);
+  if(!c.province)c.province=cleanStr(first(r,['province','จังหวัด','Province']));
+  if(!c.address)c.address=cleanStr(first(r,['address','ที่อยู่']));
+  const date=first(r,['bill_date','invoice_date','date','billing_date','วันที่เปิดบิล','วันที่','document_date']);
+  const bill=cleanStr(first(r,['bill_no','invoice_no','invoice','document_no','เลขที่บิล','เลขที่ใบกำกับ','เลขที่เอกสาร']));
+  const product=cleanStr(first(r,['product_name','product','item_name','description','สินค้า','รายการสินค้า','ชื่อสินค้า']));
+  const qty=Number(first(r,['quantity','qty','จำนวน']))||0;
+  const price=Number(first(r,['line_total','amount','total','net_amount','grand_total','ยอดรวม','มูลค่า','ราคาสุทธิ']))||0;
+  if(date||bill||product||price){c.bills.push({date:cleanStr(date),bill,product,qty,amount:price});if(product)c.items.push({date:cleanStr(date),bill,product,qty,amount:price});if(dateVal(date)>dateVal(c.last))c.last=cleanStr(date);c.sales+=price}
+ }
+ return [...map.values()].map(c=>{const unique=new Set(c.bills.map(b=>b.bill||b.date+'|'+b.amount));c.billCount=unique.size;return c})
+}
+function render(){
+ const q=$('q').value.trim().toLowerCase(),p=$('province').value,sort=$('sort').value;
+ let data=customers.filter(c=>(!p||c.province===p)&&(!q||[c.code,c.name,c.province,c.address,...c.items.map(i=>i.product)].join(' ').toLowerCase().includes(q)));
+ data.sort((a,b)=>sort==='recent'?dateVal(b.last)-dateVal(a.last):sort==='name'?a.name.localeCompare(b.name,'th'):b.sales-a.sales);
+ $('rows').innerHTML=data.length?data.map((c,i)=>`<tr><td class="code">${esc(c.code)}</td><td><div class="customer">${esc(c.name)}</div><div class="sub">${esc(c.address)}</div></td><td>${esc(c.province||'—')}</td><td><span class="count">${num(c.billCount)} บิล</span></td><td>${dateText(c.last)}</td><td class="amount">${fmt(c.sales)}</td><td><button class="detail" data-key="${i}" data-code="${esc(c.code)}">ดูรายละเอียด</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">ไม่พบข้อมูลที่ตรงกับการค้นหา</td></tr>';
+ $('resultCount').textContent='แสดง '+num(data.length)+' จาก '+num(customers.length)+' รายการ';
+ $('mCustomers').textContent=num(customers.length);
+ $('mSales').textContent=fmt(customers.reduce((s,c)=>s+c.sales,0));
+ $('mBills').textContent=num(customers.reduce((s,c)=>s+c.billCount,0));
+ $('mItems').textContent=num(customers.reduce((s,c)=>s+c.items.length,0));
+ document.querySelectorAll('.detail').forEach(btn=>btn.addEventListener('click',()=>showCustomer(customers.find(c=>c.code===btn.dataset.code))));
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function updateProvinces(){const list=[...new Set(customers.map(c=>c.province).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'th'));$('province').innerHTML='<option value="">ทุกจังหวัด</option>'+list.map(p=>'<option>'+esc(p)+'</option>').join('')}
+function showCustomer(c){if(!c)return;$('modalName').textContent=c.name;$('modalCode').textContent='รหัสลูกค้า '+c.code;$('modalBody').innerHTML=`<div class="profile-grid"><div class="profile-box"><small>จังหวัด</small><b>${esc(c.province||'—')}</b></div><div class="profile-box"><small>จำนวนใบเปิดบิล</small><b>${num(c.billCount)} ใบ</b></div><div class="profile-box"><small>ยอดซื้อสะสม</small><b>${fmt(c.sales)}</b></div><div class="profile-box"><small>วันที่เปิดบิลล่าสุด</small><b>${dateText(c.last)}</b></div><div class="profile-box" style="grid-column:span 2"><small>ที่อยู่</small><b>${esc(c.address||'—')}</b></div></div><h3>ประวัติสินค้าและการเปิดบิล</h3><div class="table-wrap"><table class="purchase-table"><thead><tr><th>วันที่เปิดบิล</th><th>เลขที่บิล</th><th>สินค้า</th><th>จำนวน</th><th>มูลค่า</th></tr></thead><tbody>${c.items.length?c.items.sort((a,b)=>dateVal(b.date)-dateVal(a.date)).map(i=>'<tr><td>'+dateText(i.date)+'</td><td>'+esc(i.bill||'—')+'</td><td>'+esc(i.product||'—')+'</td><td>'+num(i.qty)+'</td><td class="amount">'+fmt(i.amount)+'</td></tr>').join(''):'<tr><td colspan="5" class="empty">ไม่มีรายละเอียดสินค้าในข้อมูลที่นำเข้า</td></tr>'}</tbody></table></div><div class="modal-total"><span>ยอดซื้อสะสม</span><b>${fmt(c.sales)}</b></div>`;$('modal').classList.add('open')}
+$('q').addEventListener('input',render);$('province').addEventListener('change',render);$('sort').addEventListener('change',render);
+$('clear').addEventListener('click',()=>{$('q').value='';$('province').value='';$('sort').value='sales';render()});
+$('upload').addEventListener('click',()=>$('file').click());
+$('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{let text=await f.text(),raw;if(f.name.toLowerCase().endsWith('.csv')){const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean),headers=parseCSV(lines.shift());raw=lines.map(line=>Object.fromEntries(parseCSV(line).map((v,i)=>[headers[i],v])))}else raw=JSON.parse(text);customers=normalize(raw);updateProvinces();render();document.querySelector('.notice').innerHTML='<b>นำเข้าข้อมูลแล้ว:</b> '+num(customers.length)+' รายชื่อลูกค้า ระบบคำนวณยอดจากข้อมูลในไฟล์ที่อัปโหลดบนเบราว์เซอร์นี้';}catch(err){alert('ไม่สามารถอ่านไฟล์ได้: '+err.message)}e.target.value=''});
+function parseCSV(line){const out=[];let s='',q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'&&line[i+1]==='"'&&q){s+='"';i++}else if(c==='"')q=!q;else if(c===','&&!q){out.push(s.trim());s=''}else s+=c}out.push(s.trim());return out}
+$('close').addEventListener('click',()=>$('modal').classList.remove('open'));$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').classList.remove('open')});
+render();
+</script></body></html>
