@@ -114,7 +114,7 @@ td{padding:13px 12px;border-bottom:1px solid #edf1f4;font-size:12px;color:#2b3b5
 <section class="view-section" data-panel="overview"><div class="stats stats-four">
 <div class="stat"><span>ลูกค้าตามรหัส</span><strong id="mCustomers">—</strong><small>รหัสลูกค้าไม่ซ้ำ</small></div><div class="stat"><span>ยอดซื้อสะสมลูกค้า</span><strong id="mGross">—</strong><small>รวม VAT · จากรายการที่มีรหัสลูกค้า</small></div><div class="stat"><span>รายการปรับปรุง</span><strong id="mAdjust">—</strong><small>รายการยอดติดลบรวม VAT</small></div><div class="stat"><span>ยอดสุทธิรวม</span><strong id="mSales">—</strong><small>ยอดซื้อสะสม + รายการปรับปรุง</small></div></div>
 <div class="chart-grid"><section class="panel chart-panel"><div class="panel-title"><h2>อันดับลูกค้าตามยอดขาย</h2><span>TOP 7</span></div><div id="customerBars" class="bar-list"><div class="empty">ยังไม่มีข้อมูลลูกค้า</div></div></section><section class="panel chart-panel"><div class="panel-title"><h2>อันดับรุ่นสินค้าตามยอดขายรวม VAT</h2><span>TOP 7</span></div><p class="chart-subtitle">แสดงเฉพาะชื่อรุ่นสินค้า</p><div id="productBars" class="bar-list"><div class="empty">ยังไม่มีข้อมูลสินค้า</div></div></section></div>
-<section class="panel data-panel"><div class="panel-title"><h2>อันดับเครื่องจักรที่ขายได้มากที่สุด</h2><span>จัดอันดับตามจำนวนเครื่อง</span></div><p class="chart-subtitle">จัดอันดับตามจำนวนเครื่อง โดยนับ IV ที่ไม่ซ้ำกัน</p><div class="table-scroll"><table><thead><tr><th>อันดับ</th><th>รหัสสินค้า</th><th>รุ่นเครื่อง</th><th>จำนวนเครื่อง</th><th>จำนวน IV</th><th>ยอดรวม VAT</th></tr></thead><tbody id="machineRows"><tr><td colspan="6" class="empty">ยังไม่มีข้อมูล</td></tr></tbody></table></div></section></section>
+<section class="panel data-panel"><div class="panel-title"><h2>อันดับเครื่องจักรที่ขายได้มากที่สุด</h2><span>จัดอันดับตามจำนวนเครื่อง</span></div><p class="chart-subtitle">เรียงจากจำนวนเครื่องที่ขายได้มากที่สุดไปน้อยที่สุด · กรณีจำนวนเท่ากันเรียงตามยอดขายรวม VAT</p><div class="table-scroll"><table><thead><tr><th>อันดับ</th><th>รหัสสินค้า</th><th>รุ่นเครื่อง</th><th>จำนวนเครื่อง</th><th>จำนวน IV</th><th>ยอดรวม VAT</th></tr></thead><tbody id="machineRows"><tr><td colspan="6" class="empty">ยังไม่มีข้อมูล</td></tr></tbody></table></div></section></section>
 <section class="view-section hidden" data-panel="customers"><section class="panel data-panel"><div class="panel-title"><h2>ฐานข้อมูลลูกค้า</h2><span id="resultCount">แสดง 0 รายการ</span></div><div class="tools"><div class="search"><input id="q" type="search" placeholder="ค้นหาชื่อลูกค้า รหัสลูกค้า หรือสินค้า"></div><select id="sort"><option value="sales">ยอดซื้อสูงสุด</option><option value="recent">วันที่เปิดบิลล่าสุด</option><option value="name">ชื่อลูกค้า A–Z</option></select></div><div class="table-scroll"><table><thead><tr><th>อันดับ</th><th>รหัส / ชื่อลูกค้า</th><th>จำนวนบิล</th><th>เปิดบิลล่าสุด</th><th>ยอดซื้อสะสม</th><th></th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">ยังไม่มีข้อมูล</td></tr></tbody></table></div></section></section>
 <section class="view-section hidden" data-panel="invoices"><section class="panel data-panel"><div class="panel-title"><h2>ประวัติใบ IV</h2><span id="invoiceCount">0 ใบ</span></div><div class="table-scroll"><table><thead><tr><th>วันที่เปิด IV</th><th>เลขที่ IV</th><th>รหัสลูกค้า</th><th>ชื่อลูกค้า</th><th>จำนวนรายการ</th><th>ยอดรวม VAT</th></tr></thead><tbody id="invoiceRows"><tr><td colspan="6" class="empty">ยังไม่มีข้อมูล</td></tr></tbody></table></div></section></section>
 <section class="view-section hidden" data-panel="products"><section class="panel data-panel"><div class="panel-title"><h2>สินค้าและยอดขาย</h2><span id="productCount">0 รุ่น</span></div><div class="table-scroll"><table><thead><tr><th>อันดับ</th><th>รุ่นสินค้า</th><th>รหัสสินค้า</th><th>จำนวน</th><th>จำนวน IV</th><th>ยอดรวม VAT</th></tr></thead><tbody id="productRows"><tr><td colspan="6" class="empty">ยังไม่มีข้อมูล</td></tr></tbody></table></div></section></section>
@@ -189,6 +189,40 @@ function groupProducts(rows){
  const p=map.get(model);if(r.product_code)p.codes.add(r.product_code);if(r.invoice_no)p.invoices.add(r.invoice_no);p.qty+=Number(r.quantity)||0;p.sales+=Number(r.amount_inc_vat)||0;p.rows++;}
  return Array.from(map.values()).sort((a,b)=>b.sales-a.sales);
 }
+function machineModelName(r){
+ const source=String(r.product_name||"").toUpperCase().replace(/\u00a0/g," ");
+ const patterns=[
+  /\bDX\s*13\s*\/\s*13\b/,
+  /\bT\s*13\s*\/\s*13\b/,
+  /\bTTD\s*[- ]\s*OR\s*\d{3,4}(?:\s*-\s*\d)?\b/,
+  /\b(?:PC|DX|FX|RX|SDSC|SPS|SXT|HG|YQI|FI)\s*[- ]?\s*\d{1,4}(?:\s*\/\s*\d{1,3})?(?:-[A-Z0-9]+)?\b/,
+  /\bT\s*16\b/,
+  /\bOR\s*\d{3,4}(?:\s*-\s*\d)?\b/,
+  /\bXGQ\s*\d{2,3}\b/,
+  /\bIR\s*\d{2}\s*[-/]\s*\d{3}\b/,
+  /\bE2\s*200\.30\b/
+ ];
+ for(const pattern of patterns){const match=source.match(pattern);if(match)return match[0].replace(/\s+/g,"");}
+ return null;
+}
+function groupMachines(rows){
+ const map=new Map();
+ for(const r of rows){
+  const model=machineModelName(r);
+  if(!model)continue;
+  if(!map.has(model))map.set(model,{model,codes:new Set(),qty:0,invoices:new Set(),sales:0});
+  const machine=map.get(model);
+  const rowTotal=Number(r.total_ex_vat)||Number(r.amount_inc_vat)||0;
+  const rowQty=Math.abs(Number(r.quantity)||0);
+  machine.qty+=(rowTotal<0?-rowQty:rowQty);
+  machine.sales+=Number(r.amount_inc_vat)||0;
+  if(r.product_code)machine.codes.add(String(r.product_code).trim());
+  if(r.invoice_no)machine.invoices.add(r.invoice_no);
+ }
+ return Array.from(map.values())
+  .filter(machine=>machine.qty>0)
+  .sort((a,b)=>(b.qty-a.qty)||(b.sales-a.sales)||a.model.localeCompare(b.model));
+}
 function barHtml(items,labelFn,valueFn){
  if(!items.length)return '<div class="empty">ยังไม่มีข้อมูล</div>';const max=Math.max(...items.map(valueFn).map(Math.abs),1);
  return items.slice(0,7).map(x=>{const value=valueFn(x),width=Math.max(1,Math.abs(value)/max*100);return '<div class="bar-row"><div class="bar-label" title="'+esc(labelFn(x))+'">'+esc(labelFn(x))+'</div><div class="bar-track"><div class="bar-fill" style="width:'+width+'%"></div></div><div class="bar-value">'+fmt(value)+'</div></div>';}).join('');
@@ -198,8 +232,8 @@ function renderOverview(){
  $('mCustomers').textContent=num(customers.length);$('mGross').textContent=fmt(gross);$('mAdjust').textContent=fmt(adjust);$('mSales').textContent=fmt(gross+adjust);
  $('customerBars').innerHTML=barHtml(customers.slice().sort((a,b)=>b.sales-a.sales),c=>c.name,c=>c.sales);
  const products=groupProducts(allRows);$('productBars').innerHTML=barHtml(products,p=>p.model,p=>p.sales);
- const machines=products.filter(p=>p.codes.size&&p.qty>0).sort((a,b)=>b.qty-a.qty);
- $('machineRows').innerHTML=machines.length?machines.slice(0,30).map((p,i)=>'<tr><td class="rank">'+(i+1)+'</td><td>'+esc(Array.from(p.codes).join(", "))+'</td><td><b>'+esc(p.model)+'</b></td><td><b>'+num(p.qty)+'</b></td><td>'+num(p.invoices.size)+'</td><td class="money">'+fmt(p.sales)+'</td></tr>').join(''):'<tr><td colspan="6" class="empty">ยังไม่มีข้อมูลเครื่องจักร</td></tr>';
+ const machines=groupMachines(allRows);
+ $('machineRows').innerHTML=machines.length?machines.slice(0,30).map((p,i)=>'<tr><td class="rank">'+(i+1)+'</td><td>'+esc(Array.from(p.codes).sort().join(", "))+'</td><td><b>'+esc(p.model)+'</b></td><td><b>'+num(p.qty)+'</b></td><td>'+num(p.invoices.size)+'</td><td class="money">'+fmt(p.sales)+'</td></tr>').join(''):'<tr><td colspan="6" class="empty">ยังไม่มีข้อมูลเครื่องจักร</td></tr>';
 }
 function renderCustomers(){
  const q=$('q').value.trim().toLowerCase(),sort=$('sort').value;
