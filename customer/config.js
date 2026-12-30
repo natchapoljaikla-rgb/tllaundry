@@ -1,7 +1,7 @@
-// Add the public project URL and Publishable Key from your Supabase project.
-// This file is safe to publish ONLY when the database SQL uses Row Level Security.
-// Never put a Secret key or service_role key in this file.
+// Supabase public client configuration.
+// Publishable keys are safe for browser use only with correctly enforced Row Level Security.
+// Never place a Secret key or service_role key in this file.
 window.TL_DB_CONFIG = {
-  url: "",
-  publishableKey: ""
+  url: "https://oabqkrveicfhytahzseh.supabase.co",
+  publishableKey: "sb_publishable_i6__tkwpWjFYOYOXhJaDPA_zjCRP77x"
 };
