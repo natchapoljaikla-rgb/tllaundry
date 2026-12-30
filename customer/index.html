@@ -191,11 +191,12 @@ function groupProducts(rows){
 }
 function machineModelName(r){
  const source=String(r.product_name||"").toUpperCase().replace(/\u00a0/g," ");
+ if(/ค่าเช่า|เช่าเครื่อง|\bRENT(?:AL)?\b|ORIGINAL PART|SPECIAL PART|SPARE PART|COMMUNICATION CABLE|\b(?:BELT|VALVE|SWITCH|GEARBOX|THERMISTOR|BLOWER|CHAIN|PULLEY|BEARING|SENSOR)\b/.test(source))return null;
  const patterns=[
   /\bDX\s*13\s*\/\s*13\b/,
   /\bT\s*13\s*\/\s*13\b/,
   /\bTTD\s*[- ]\s*OR\s*\d{3,4}(?:\s*-\s*\d)?\b/,
-  /\b(?:PC|DX|FX|RX|SDSC|SPS|SXT|HG|YQI|FI)\s*[- ]?\s*\d{1,4}(?:\s*\/\s*\d{1,3})?(?:-[A-Z0-9]+)?\b/,
+  /\b(?:PC|DX|FX|RX|SDSC|SPS|SXT|HG|YQI|FI)\s*[- ]?\s*\d{1,4}(?:\s*\/\s*\d{1,3})?(?:[A-Z]{0,3})?(?:-[A-Z0-9]+)?\b/,
   /\bT\s*16\b/,
   /\bOR\s*\d{3,4}(?:\s*-\s*\d)?\b/,
   /\bXGQ\s*\d{2,3}\b/,
