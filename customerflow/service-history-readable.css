@@ -1,0 +1,31 @@
+/* CustomerFlow Service History readability update */
+#service .heading{margin-bottom:22px}
+#service .heading h1{font-size:30px;letter-spacing:-.35px}
+#service .heading p{font-size:15px;line-height:1.7;max-width:780px}
+#service .stats{gap:16px;margin-bottom:20px}
+#service .stat{padding:20px 22px;min-height:112px}
+#service .stat label{font-size:13px}
+#service .stat b{font-size:30px;line-height:1.25;margin:7px 0}
+#service .stat small{font-size:12px}
+#service .panel{padding:20px}
+#service .filters{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:12px;margin-bottom:16px}
+#service .filters .field{min-height:48px;font-size:15px;padding:12px 15px}
+#service .tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+#service table{width:100%;min-width:1120px;border-collapse:separate;border-spacing:0;table-layout:fixed}
+#service th{position:sticky;top:0;z-index:2;background:#f1f5f9;color:#40566b;font-size:13px;font-weight:700;padding:15px 16px;text-align:left;border-bottom:1px solid var(--line)}
+#service td{padding:17px 16px;vertical-align:top;font-size:14px;line-height:1.75;color:#26394b;border-bottom:1px solid #e8eef4;overflow-wrap:anywhere}
+#service tbody tr:nth-child(even){background:#fbfdff}
+#service tbody tr:hover{background:#f2f8fd}
+#service th:nth-child(1),#service td:nth-child(1){width:145px}
+#service th:nth-child(2),#service td:nth-child(2){width:205px}
+#service th:nth-child(3),#service td:nth-child(3){width:46%;min-width:420px}
+#service th:nth-child(4),#service td:nth-child(4){width:175px}
+#service th:nth-child(5),#service td:nth-child(5){width:125px}
+#service td:nth-child(1){font-variant-numeric:tabular-nums;font-weight:600}
+#service td:nth-child(3){font-size:14px;line-height:1.85;color:#24384b}
+#service td:nth-child(4){font-weight:600}
+#service .pagination{align-items:center;gap:12px;padding-top:16px;font-size:13px}
+#service .pagination .btn{min-height:40px;padding:9px 14px}
+#service .notice{margin-top:16px;padding:15px 18px;font-size:13px;line-height:1.75}
+@media(max-width:900px){#service .stats{grid-template-columns:repeat(2,minmax(0,1fr))}#service .filters{grid-template-columns:minmax(0,1fr) 190px}#service .panel{padding:14px}#service table{min-width:1040px}}
+@media(max-width:560px){#service .heading h1{font-size:25px}#service .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#service .stat{padding:13px;min-height:96px}#service .stat b{font-size:24px}#service .filters{grid-template-columns:1fr}#service td{padding:14px 12px;font-size:13px}}
