@@ -529,8 +529,16 @@ function setCustomerFlowTab(tab){
 
 
 async function loadProductPrices(){
- const {data,error}=await db.from('product_prices').select('item,part_no,machine,detail_machine,description_mc,brand,model,capacity,factory_price,accept_com1,net_com2,price_list_com3,product_file,picture,update_note').order('item').limit(5000);
- if(error)throw error;productPrices=data||[];renderProductPrices();
+ const fields='item,part_no,machine,detail_machine,description_mc,brand,model,capacity,factory_price,accept_com1,net_com2,price_list_com3,product_file,picture,update_note';
+ let all=[],from=0,batch=1000;
+ while(true){
+  const {data,error}=await db.from('product_prices').select(fields).order('item').range(from,from+batch-1);
+  if(error)throw error;
+  all=all.concat(data||[]);
+  if(!data||data.length<batch)break;
+  from+=batch;
+ }
+ productPrices=all;renderProductPrices();
 }
 function renderProductPrices(){
  const source=$('priceSource')?.value||'all';
