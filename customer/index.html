@@ -127,6 +127,20 @@ td{padding:13px 12px;border-bottom:1px solid #edf1f4;font-size:12px;color:#2b3b5
 .cf-foot{padding:12px 18px;border-top:1px solid #edf1f4;color:#8996a3;font-size:10px}
 @media(max-width:780px){.cf-head{display:block}.cf-head-tag{margin-top:12px}.cf-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cf-stat{padding:13px}.cf-stat strong{font-size:24px}.cf-controls{padding:12px}.cf-controls input,.cf-controls select{width:100%;min-width:0}.cf-resultline{padding:8px 12px}.cf-chips{padding:0 12px 10px}.cf-head h2{font-size:25px}}
 
+
+.cf-province-panel{background:#fff;border:1px solid #e0e7ee;border-radius:15px;padding:19px 20px;margin:0 0 20px;box-shadow:0 2px 10px #19395708}
+.cf-province-heading{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:15px}
+.cf-province-heading h3{margin:0 0 5px;color:#173c5a;font-size:17px}.cf-province-heading p{margin:0;color:#8190a0;font-size:11px}
+.cf-province-heading>span{white-space:nowrap;color:#24658e;background:#eef6fb;border-radius:20px;padding:6px 10px;font-size:11px;font-weight:700}
+.cf-province-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.cf-province-item{min-width:0;border:1px solid #e7edf2;border-radius:10px;padding:10px 12px;background:#fbfcfd;cursor:pointer;text-align:left}
+.cf-province-item:hover,.cf-province-item.active{border-color:#8bbbd8;background:#f0f7fb}
+.cf-province-top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}
+.cf-province-name{font-size:12px;font-weight:700;color:#38566d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cf-province-count{font-size:12px;font-weight:800;color:#145e91;white-space:nowrap}
+.cf-province-track{height:5px;border-radius:8px;background:#e9eff3;overflow:hidden}.cf-province-fill{height:100%;border-radius:8px;background:#3987b7}
+@media(max-width:780px){.cf-province-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cf-province-panel{padding:14px}.cf-province-heading h3{font-size:15px}}
+
 </style>
 </head>
 <body>
@@ -166,13 +180,14 @@ td{padding:13px 12px;border-bottom:1px solid #edf1f4;font-size:12px;color:#2b3b5
  <div class="notice">รายการที่ไม่มีราคาไม่รวมในยอดรวม และแสดงเป็น “ยังไม่ระบุ” · รายการที่ระบุเดือน 2/70 หรือรอสินเชื่อถูกคงสถานะติดตาม</div>
 </section>
 <section class="view-section hidden" data-panel="crm">
-<div class="cf-head"><div><div class="cf-crumb">CustomerFlow <span>/</span> Customer Directory</div><h2>Customer Directory</h2><p>ค้นหาและสำรวจฐานลูกค้า TL LAUNDRY จากช่ององค์กร อุตสาหกรรม และจังหวัด</p></div><div class="cf-head-tag">THAILAND CUSTOMER NETWORK</div></div>
+<div class="cf-head"><div><div class="cf-crumb">CustomerFlow &amp; Service <span>/</span> Customer Directory</div><h2>Customer Directory</h2><p>ค้นหาและสำรวจฐานลูกค้า TL LAUNDRY จากช่ององค์กร อุตสาหกรรม และจังหวัด</p></div><div class="cf-head-tag">THAILAND CUSTOMER NETWORK</div></div>
 <div class="cf-stats">
 <div class="cf-stat"><span>ลูกค้าทั้งหมด</span><strong id="cfTotal">—</strong><small>Customer records</small></div>
 <div class="cf-stat"><span>จังหวัด / พื้นที่</span><strong id="cfProvinces">—</strong><small>Province coverage</small></div>
 <div class="cf-stat"><span>กลุ่มอุตสาหกรรม</span><strong id="cfIndustries">—</strong><small>Industry segments</small></div>
 <div class="cf-stat"><span>รอตรวจสอบ</span><strong id="cfReview">—</strong><small>Review status</small></div>
 </div>
+<section class="cf-province-panel"><div class="cf-province-heading"><div><h3>Customer Distribution by Province</h3><p>จำนวนลูกค้าแยกตามจังหวัดและพื้นที่ จากฐานข้อมูลลูกค้ากลาง</p></div><span id="cfProvinceTotal">0 ลูกค้า</span></div><div id="cfProvinceDashboard" class="cf-province-grid"></div></section>
 <div class="cf-panel">
 <div class="cf-tabs"><button class="cf-tab active" data-cf-tab="directory">Customer Directory</button><button class="cf-tab" data-cf-tab="service">Service History <span id="cfServiceTabCount">—</span></button></div>
 <div id="cfDirectoryPane">
@@ -440,6 +455,11 @@ function initCustomerFlowFilters(){
  $('cfIndustries').textContent=num(new Set(crmCustomers.map(x=>x.category).filter(Boolean)).size);
  $('cfReview').textContent=num(crmCustomers.filter(x=>/review|ตรวจสอบ|pending/i.test(x.status||'')).length);
  $('cfServiceTabCount').textContent=num(crmServices.length);
+ const provinceCounts=new Map();crmCustomers.forEach(x=>{const p=(x.province||'ไม่ระบุจังหวัด').trim()||'ไม่ระบุจังหวัด';provinceCounts.set(p,(provinceCounts.get(p)||0)+1);});
+ const provinceList=[...provinceCounts.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'th'));
+ const maxProvince=Math.max(1,...provinceList.map(x=>x[1]));
+ $('cfProvinceTotal').textContent=num(crmCustomers.length)+' ลูกค้า';
+ $('cfProvinceDashboard').innerHTML=provinceList.map(([p,n])=>'<button class="cf-province-item '+(($('cfProvince').value===p)?'active':'')+'" data-province="'+esc(p)+'"><span class="cf-province-top"><span class="cf-province-name">'+esc(p)+'</span><span class="cf-province-count">'+num(n)+'</span></span><span class="cf-province-track"><span class="cf-province-fill" style="display:block;width:'+(n/maxProvince*100)+'%"></span></span></button>').join('');
 }
 function renderCustomerFlow(){
  const q=($('crmSearch')?.value||'').trim().toLowerCase(),industry=$('cfIndustry')?.value||'',province=$('cfProvince')?.value||'';
@@ -460,7 +480,7 @@ function setCustomerFlowTab(tab){
 
 function setView(view){
  document.querySelectorAll('.nav-link').forEach(b=>b.classList.toggle('active',b.dataset.view===view));document.querySelectorAll('.view-section').forEach(p=>p.classList.toggle('hidden',p.dataset.panel!==view));
- const titles={overview:["Sales Dashboard","ภาพรวมฐานข้อมูลลูกค้าและยอดขายจาก DATA COM"],customers:["Customer Database","ฐานข้อมูลลูกค้าและยอดซื้อสะสมรายบริษัท"],invoices:["Invoice History","ประวัติใบเปิด IV และยอดขายรายใบ"],products:["Products & Sales","สรุปยอดขายและจำนวนสินค้าตามรุ่น"],collection:["Collection Tracking","ติดตามสถานะและประวัติการเก็บเงิน"],commission:["Commission Center","สรุปคอมมิชชั่นตามข้อมูล DATA COM"],projects:["SALES TARGET","ติดตามโครงการขายและงานบริการประจำปี 2027"],crm:["Unified CustomerFlow","ฐานข้อมูลลูกค้าและประวัติงานบริการ"],all:["All Sales Records","รายการขายทั้งหมดจากฐานข้อมูล"]};
+ const titles={overview:["Sales Dashboard","ภาพรวมฐานข้อมูลลูกค้าและยอดขายจาก DATA COM"],customers:["Customer Database","ฐานข้อมูลลูกค้าและยอดซื้อสะสมรายบริษัท"],invoices:["Invoice History","ประวัติใบเปิด IV และยอดขายรายใบ"],products:["Products & Sales","สรุปยอดขายและจำนวนสินค้าตามรุ่น"],collection:["Collection Tracking","ติดตามสถานะและประวัติการเก็บเงิน"],commission:["Commission Center","สรุปคอมมิชชั่นตามข้อมูล DATA COM"],projects:["SALES TARGET","ติดตามโครงการขายและงานบริการประจำปี 2027"],crm:["CustomerFlow & Service","ฐานข้อมูลลูกค้าและประวัติงานบริการ"],all:["All Sales Records","รายการขายทั้งหมดจากฐานข้อมูล"]};
  const t=titles[view]||titles.overview;$('pageTitle').textContent=t[0];$('pageSubtitle').textContent=t[1];
 }
 function showCustomer(c){
@@ -603,6 +623,7 @@ document.querySelectorAll('.nav-link').forEach(b=>b.addEventListener('click',()=
  setView('overview');
  $('q').addEventListener('input',render);$('sort').addEventListener('change',render);$('projectQ').addEventListener('input',renderProjects2027);$('projectType').addEventListener('change',renderProjects2027);$('projectSort').addEventListener('change',renderProjects2027);$('crmSearch').addEventListener('input',renderCustomerFlow);
 $('cfIndustry').addEventListener('change',renderCustomerFlow);$('cfProvince').addEventListener('change',renderCustomerFlow);
+$('cfProvinceDashboard').addEventListener('click',e=>{const b=e.target.closest('[data-province]');if(!b)return;$('cfProvince').value=$('cfProvince').value===b.dataset.province?'':b.dataset.province;renderCustomerFlow();});
 $('cfServiceSearch').addEventListener('input',renderCustomerFlow);$('cfServiceType').addEventListener('change',renderCustomerFlow);$('cfServiceStatus').addEventListener('change',renderCustomerFlow);
 $('cfClear').addEventListener('click',()=>{$('crmSearch').value='';$('cfIndustry').value='';$('cfProvince').value='';renderCustomerFlow();});
 $('cfServiceClear').addEventListener('click',()=>{$('cfServiceSearch').value='';$('cfServiceType').value='';$('cfServiceStatus').value='';renderCustomerFlow();});
