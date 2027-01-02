@@ -141,7 +141,26 @@ td{padding:13px 12px;border-bottom:1px solid #edf1f4;font-size:12px;color:#2b3b5
 .cf-province-track{height:5px;border-radius:8px;background:#e9eff3;overflow:hidden}.cf-province-fill{height:100%;border-radius:8px;background:#3987b7}
 @media(max-width:780px){.cf-province-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cf-province-panel{padding:14px}.cf-province-heading h3{font-size:15px}}
 
-</style>
+
+/* CustomerFlow province dashboard — compact minimal layout */
+.cf-province-panel{padding:14px 16px;margin-bottom:14px;border-radius:10px;box-shadow:none}
+.cf-province-heading{align-items:center;margin-bottom:11px}
+.cf-province-heading h3{font-size:15px;margin:0 0 2px}
+.cf-province-heading p{font-size:10px}
+.cf-province-heading>span{font-size:10px;padding:4px 9px;background:#f2f6f9;color:#536f84}
+.cf-province-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.cf-province-item{height:48px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:7px 9px;border:1px solid #edf0f3;border-radius:7px;background:#fff}
+.cf-province-top{margin:0;min-height:15px}
+.cf-province-name{font-size:11px;font-weight:600;color:#40576a}
+.cf-province-count{font:700 11px Manrope;color:#176da9}
+.cf-province-track{height:3px;background:#f0f3f5}
+.cf-province-fill{background:#6b9fbe}
+.cf-province-item:hover,.cf-province-item.active{border-color:#9fc6dc;background:#f5f9fc}
+.cf-province-item.active .cf-province-name{color:#145f91}
+@media(max-width:1100px){.cf-province-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:780px){.cf-province-panel{padding:12px;margin-bottom:12px}.cf-province-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.cf-province-item{height:45px;padding:6px 8px}.cf-province-name,.cf-province-count{font-size:10px}}
+@media(max-width:390px){.cf-province-grid{grid-template-columns:1fr 1fr}}
+\n</style>
 </head>
 <body>
 <header class="login-header"><div class="wrap head"><a class="brand"><b>TL</b> LAUNDRY<small>JANE TOP CUSTOMER</small></a><span class="pill">ฐานข้อมูลออนไลน์</span></div></header>
