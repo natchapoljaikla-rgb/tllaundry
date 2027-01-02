@@ -410,7 +410,7 @@ function renderProjects2027(){
 async function loadCustomerFlow(){
  const [c,sr]=await Promise.all([
   db.from('crm_customers').select('id,name,customer_code,category,province,status').order('name').limit(1000),
-  db.from('crm_service_records').select('rid,customer_name,event_timestamp,summary,staff,issue,model,status,service_type').order('event_timestamp',{ascending:false}).limit(5000)
+  db.from('crm_service_records').select('rid,customer_name,contact,event_timestamp,summary,staff,issue,model,status,service_type').order('event_timestamp',{ascending:false}).limit(5000)
  ]);
  if(c.error)throw c.error;if(sr.error)throw sr.error;crmCustomers=c.data||[];crmServices=sr.data||[];initCustomerFlowFilters();renderCustomerFlow();
 }
@@ -433,7 +433,7 @@ function renderCustomerFlow(){
  const sq=($('cfServiceSearch')?.value||'').trim().toLowerCase(),st=$('cfServiceType')?.value||'',ssv=$('cfServiceStatus')?.value||'';
  const ss=crmServices.filter(x=>(!sq||[x.customer_name,x.summary,x.issue,x.model,x.staff,x.serial].join(' ').toLowerCase().includes(sq))&&(!st||x.service_type===st)&&(!ssv||x.status===ssv));
  $('crmServiceCount').textContent=num(ss.length)+' รายการ';
- $('crmServiceRows').innerHTML=ss.map(x=>'<tr><td>'+esc(x.event_timestamp||'—')+'</td><td><b>'+esc(x.customer_name||'—')+'</b></td><td>'+esc(x.service_type||'—')+'</td><td>'+esc(x.model||'—')+'</td><td>'+esc(x.summary||x.issue||'—')+'</td><td><span class="cf-record-pill">'+esc(x.status||'—')+'</span></td><td>'+esc(x.staff||'—')+'</td></tr>').join('')||'<tr><td colspan="7" class="empty">ไม่พบประวัติงานบริการ</td></tr>';
+ $('crmServiceRows').innerHTML=ss.map(x=>'<tr><td>'+esc(x.event_timestamp||'—')+'</td><td><b>'+esc(x.customer_name||x.contact||'ไม่ระบุชื่อลูกค้า')+'</b></td><td>'+esc(x.service_type||'—')+'</td><td>'+esc(x.model||'—')+'</td><td>'+esc(x.summary||x.issue||'—')+'</td><td><span class="cf-record-pill">'+esc(x.status||'—')+'</span></td><td>'+esc(x.staff||'—')+'</td></tr>').join('')||'<tr><td colspan="7" class="empty">ไม่พบประวัติงานบริการ</td></tr>';
  const chips=[...new Set(crmCustomers.map(x=>x.category).filter(Boolean))].map(cat=>'<button class="cf-chip '+(industry===cat?'active':'')+'" data-industry="'+esc(cat)+'">'+esc(cat)+' '+num(crmCustomers.filter(x=>x.category===cat).length)+'</button>').join('');
  $('cfChips').innerHTML=chips;
 }
