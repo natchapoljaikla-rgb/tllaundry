@@ -246,7 +246,7 @@ td{padding:13px 12px;border-bottom:1px solid #edf1f4;font-size:12px;color:#2b3b5
 <div class="cf-stat"><span>รหัส Part No.</span><strong id="priceParts">—</strong><small>รหัสที่ไม่ซ้ำ</small></div>
 </div>
 <section class="cf-panel">
-<div class="cf-controls"><input id="priceSearch" placeholder="ค้นหา Part No. / แบรนด์ / รุ่น / รายละเอียด"><select id="priceMachine"><option value="">ทุกประเภทเครื่อง</option></select><select id="priceBrand"><option value="">ทุกแบรนด์</option></select><button class="cf-clear" id="priceClear">ล้างตัวกรอง</button><button class="btn" id="priceImportBtn">นำเข้า / อัปเดต Excel</button><input id="priceFile" type="file" accept=".xlsx,.xls" hidden></div>
+<div class="cf-controls"><input id="priceSearch" placeholder="ค้นหา Part No. / แบรนด์ / รุ่น / รายละเอียด"><select id="priceSource"><option value="all">ทุกไฟล์ราคา</option><option value="master">ฐานราคาหลัก</option><option value="primus">Primus PC DX · Aug 2025</option></select><select id="priceMachine"><option value="">ทุกประเภทเครื่อง</option></select><select id="priceBrand"><option value="">ทุกแบรนด์</option></select><button class="cf-clear" id="priceClear">ล้างตัวกรอง</button><button class="btn" id="priceImportBtn">นำเข้า / อัปเดต Excel</button><input id="priceFile" type="file" accept=".xlsx,.xls" hidden></div>
 <div class="cf-resultline"><span id="priceResult">0 รายการ</span><span>แสดงราคาทั้ง 4 ระดับ</span></div>
 <div class="table-scroll"><table class="cf-table" style="min-width:1180px"><thead><tr><th>Part No.</th><th>ประเภท</th><th>แบรนด์</th><th>รุ่น</th><th>Capacity</th><th>หน้าโรงงาน</th><th>Accept Com 1%</th><th>Net Com 2%</th><th>Price List Com 3%</th><th>รายละเอียด</th></tr></thead><tbody id="priceRows"><tr><td colspan="10" class="empty">กำลังโหลดข้อมูล…</td></tr></tbody></table></div>
 <div class="cf-foot" id="priceFoot">ข้อมูลราคาสินค้าใช้ภายในระบบ TL LAUNDRY</div>
@@ -533,18 +533,20 @@ async function loadProductPrices(){
  if(error)throw error;productPrices=data||[];renderProductPrices();
 }
 function renderProductPrices(){
- const unique=(k)=>[...new Set(productPrices.map(x=>x[k]).filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),'th'));
+ const source=$('priceSource')?.value||'all';
+ const sourceRows=productPrices.filter(x=>source==='primus'?x.product_file==='Primus PC DX Thai Aug 2025':source==='master'?!String(x.product_file||'').startsWith('Primus PC DX Thai Aug 2025'):true);
+ const unique=(k)=>[...new Set(sourceRows.map(x=>x[k]).filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),'th'));
  const fill=(id,values,label)=>{const el=$(id);if(!el)return;const old=el.value;el.innerHTML='<option value="">'+label+'</option>'+values.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');if(values.includes(old))el.value=old;};
  fill('priceMachine',unique('machine'),'ทุกประเภทเครื่อง');fill('priceBrand',unique('brand'),'ทุกแบรนด์');
- $('priceTotal').textContent=num(productPrices.length);$('priceBrands').textContent=num(unique('brand').length);
- $('priceModels').textContent=num(new Set(productPrices.map(x=>x.model).filter(Boolean)).size);
- $('priceParts').textContent=num(new Set(productPrices.map(x=>x.part_no).filter(Boolean)).size);
- $('priceCount').textContent=num(productPrices.length)+' รายการสินค้า';
+ $('priceTotal').textContent=num(sourceRows.length);$('priceBrands').textContent=num(unique('brand').length);
+ $('priceModels').textContent=num(new Set(sourceRows.map(x=>x.model).filter(Boolean)).size);
+ $('priceParts').textContent=num(new Set(sourceRows.map(x=>x.part_no).filter(Boolean)).size);
+ $('priceCount').textContent=(source==='primus'?'Primus PC DX · Aug 2025':source==='master'?'ฐานราคาหลัก':'ทุกไฟล์ราคา')+' · '+num(sourceRows.length)+' รายการ';
  const q=($('priceSearch').value||'').trim().toLowerCase(),machine=$('priceMachine').value,brand=$('priceBrand').value;
- const rows=productPrices.filter(x=>(!q||[x.part_no,x.machine,x.detail_machine,x.description_mc,x.brand,x.model,x.capacity].join(' ').toLowerCase().includes(q))&&(!machine||x.machine===machine)&&(!brand||x.brand===brand));
+ const rows=sourceRows.filter(x=>(!q||[x.part_no,x.machine,x.detail_machine,x.description_mc,x.brand,x.model,x.capacity].join(' ').toLowerCase().includes(q))&&(!machine||x.machine===machine)&&(!brand||x.brand===brand));
  $('priceResult').textContent='พบ '+num(rows.length)+' รายการ';
  $('priceRows').innerHTML=rows.slice(0,500).map(x=>'<tr><td><b>'+esc(x.part_no||'—')+'</b></td><td>'+esc(x.machine||'—')+'</td><td>'+esc(x.brand||'—')+'</td><td><b>'+esc(x.model||'—')+'</b><div class="sub">'+esc(x.detail_machine||'')+'</div></td><td>'+esc(x.capacity||'—')+'</td><td class="money">'+(x.factory_price==null?'—':fmt(x.factory_price))+'</td><td class="money">'+(x.accept_com1==null?'—':fmt(x.accept_com1))+'</td><td class="money">'+(x.net_com2==null?'—':fmt(x.net_com2))+'</td><td class="money">'+(x.price_list_com3==null?'—':fmt(x.price_list_com3))+'</td><td>'+esc(x.description_mc||'—')+'</td></tr>').join('')||'<tr><td colspan="10" class="empty">ไม่พบข้อมูลสินค้า</td></tr>';
- $('priceFoot').textContent=rows.length>500?'แสดง 500 รายการแรกจาก '+num(rows.length)+' รายการ · ใช้ช่องค้นหาเพื่อจำกัดผลลัพธ์':'TL LAUNDRY · Product Price Database';
+ $('priceFoot').textContent=rows.length>500?'แสดง 500 รายการแรกจาก '+num(rows.length)+' รายการ · ใช้ช่องค้นหาเพื่อจำกัดผลลัพธ์':(source==='primus'?'แหล่งข้อมูล: Primus PC DX Thai Aug 2025':'TL LAUNDRY · Product Price Database');
 }
 async function readProductPriceFile(file){
  const wb=XLSX.read(await file.arrayBuffer(),{type:'array'}),ws=wb.Sheets['Product price'];
@@ -713,6 +715,7 @@ document.querySelectorAll('.nav-link').forEach(b=>b.addEventListener('click',()=
  $('q').addEventListener('input',render);$('sort').addEventListener('change',render);$('projectQ').addEventListener('input',renderProjects2027);$('projectType').addEventListener('change',renderProjects2027);$('projectSort').addEventListener('change',renderProjects2027);$('crmSearch').addEventListener('input',renderCustomerFlow);
 $('cfIndustry').addEventListener('change',renderCustomerFlow);$('cfProvince').addEventListener('change',renderCustomerFlow);
 $('cfProvinceDashboard').addEventListener('click',e=>{const b=e.target.closest('[data-province]');if(!b)return;$('cfProvince').value=$('cfProvince').value===b.dataset.province?'':b.dataset.province;renderCustomerFlow();});
+$('priceSource').addEventListener('change',()=>{ $('priceMachine').value='';$('priceBrand').value='';renderProductPrices();});
 $('priceSearch').addEventListener('input',renderProductPrices);$('priceMachine').addEventListener('change',renderProductPrices);$('priceBrand').addEventListener('change',renderProductPrices);$('priceClear').addEventListener('click',()=>{$('priceSearch').value='';$('priceMachine').value='';$('priceBrand').value='';renderProductPrices();});$('priceImportBtn').addEventListener('click',()=>$('priceFile').click());$('priceFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{await readProductPriceFile(f)}catch(err){alert('นำเข้าไฟล์ไม่สำเร็จ: '+err.message)}finally{e.target.value=''}});
 $('cfServiceSearch').addEventListener('input',renderCustomerFlow);$('cfServiceType').addEventListener('change',renderCustomerFlow);$('cfServiceStatus').addEventListener('change',renderCustomerFlow);
 $('cfClear').addEventListener('click',()=>{$('crmSearch').value='';$('cfIndustry').value='';$('cfProvince').value='';renderCustomerFlow();});
