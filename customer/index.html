@@ -631,6 +631,9 @@ function setView(view){
  const titles={overview:["Sales Dashboard","ภาพรวมฐานข้อมูลลูกค้าและยอดขายจาก DATA COM"],customers:["Customer Database","ฐานข้อมูลลูกค้าและยอดซื้อสะสมรายบริษัท"],invoices:["Invoice History","ประวัติใบเปิด IV และยอดขายรายใบ"],products:["Products & Sales","สรุปยอดขายและจำนวนสินค้าตามรุ่น"],collection:["Collection Tracking","ติดตามสถานะและประวัติการเก็บเงิน"],commission:["Commission Center","สรุปคอมมิชชั่นตามข้อมูล DATA COM"],projects:["SALES TARGET","ติดตามโครงการขายและงานบริการประจำปี 2027"],crm:["CustomerFlow & Service","ฐานข้อมูลลูกค้าและประวัติงานบริการ"],price:["Product Price","ฐานข้อมูลสินค้าและราคากลาง"],inventory:["Inventory & Stock","สต๊อกเครื่องจักรและอะไหล่รอรับเข้า"],all:["All Sales Records","รายการขายทั้งหมดจากฐานข้อมูล"]};
  const t=titles[view]||titles.overview;$('pageTitle').textContent=t[0];$('pageSubtitle').textContent=t[1];
 }
+// Mobile card buttons are cloned from table markup, so route their clicks to the same detail view.
+document.addEventListener('click',e=>{const button=e.target.closest('.mobile-table-cards .detail');if(!button)return;e.preventDefault();const customer=customers.find(c=>c.code===button.dataset.code);if(customer)showCustomer(customer);});
+
 function showCustomer(c){
  if(!c)return;
  $('modalName').textContent=c.name;$('modalCode').textContent='รหัสลูกค้า '+c.code;
