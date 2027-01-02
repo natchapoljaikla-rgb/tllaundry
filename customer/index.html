@@ -566,7 +566,8 @@ async function readProductPriceFile(file){
   pendingPriceRows=[];await loadProductPrices();
  }catch(e){$('notice').textContent='นำเข้า Product Price ไม่สำเร็จ: '+e.message;throw e;}
 }
-\nfunction setView(view){
+
+function setView(view){
  document.querySelectorAll('.nav-link').forEach(b=>b.classList.toggle('active',b.dataset.view===view));document.querySelectorAll('.view-section').forEach(p=>p.classList.toggle('hidden',p.dataset.panel!==view));
  const titles={overview:["Sales Dashboard","ภาพรวมฐานข้อมูลลูกค้าและยอดขายจาก DATA COM"],customers:["Customer Database","ฐานข้อมูลลูกค้าและยอดซื้อสะสมรายบริษัท"],invoices:["Invoice History","ประวัติใบเปิด IV และยอดขายรายใบ"],products:["Products & Sales","สรุปยอดขายและจำนวนสินค้าตามรุ่น"],collection:["Collection Tracking","ติดตามสถานะและประวัติการเก็บเงิน"],commission:["Commission Center","สรุปคอมมิชชั่นตามข้อมูล DATA COM"],projects:["SALES TARGET","ติดตามโครงการขายและงานบริการประจำปี 2027"],crm:["CustomerFlow & Service","ฐานข้อมูลลูกค้าและประวัติงานบริการ"],price:["Product Price","ฐานข้อมูลสินค้าและราคากลาง"],all:["All Sales Records","รายการขายทั้งหมดจากฐานข้อมูล"]};
  const t=titles[view]||titles.overview;$('pageTitle').textContent=t[0];$('pageSubtitle').textContent=t[1];
