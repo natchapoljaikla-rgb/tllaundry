@@ -19,7 +19,7 @@ main{padding:28px 0 50px}.eyebrow{font:800 10px Manrope;letter-spacing:.12em;col
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.stat{background:#fff;border:1px solid var(--line);border-radius:9px;padding:15px 17px}.stat span{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font:800 25px Manrope;color:#104c7d;margin-top:4px}
 .notice{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;padding:10px 13px;color:#64798b;font-size:11px;margin-bottom:14px}
 .panel{background:#fff;border:1px solid var(--line);border-radius:9px;overflow:hidden}.tools{padding:13px;display:flex;gap:9px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.search{flex:1;min-width:230px}.search input,.tools select{height:40px;width:100%;border:1px solid #d8e2ea;border-radius:6px;padding:0 11px;background:#fff;color:#29465e;font-size:12px}.tools select{width:auto;min-width:150px}
-.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:700px}th{text-align:left;background:#f7f9fb;color:#63788a;font-size:10px;font-weight:700;padding:12px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:12px;border-bottom:1px solid #edf1f4;font-size:12px}tbody tr:hover{background:#f8fbfd}.rank{font:800 12px Manrope;color:#1769aa}.name{font-weight:700;color:#1e405d}.sub{font-size:10px;color:#8796a3;margin-top:2px}.money{font:700 12px Manrope;white-space:nowrap}.badge{display:inline-block;background:#edf4f8;color:#42647d;border-radius:20px;padding:3px 8px;font-size:10px}.detail{border:1px solid #cbdbe7;color:#1769aa;background:#fff;padding:6px 9px;border-radius:5px;font-size:10px;cursor:pointer}.bottom{padding:10px 14px;color:#8494a2;font-size:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.empty{text-align:center;padding:34px 15px;color:#718397}.empty b{display:block;color:#29465e;font-size:14px;margin-bottom:5px}.toolbar-right{display:flex;gap:8px;flex-wrap:wrap}
+.sold-check{width:18px;height:18px;accent-color:#147d54;cursor:pointer;vertical-align:middle}.sold-cell{text-align:center;min-width:92px}.sold-label{display:inline-flex;align-items:center;gap:7px;font-size:11px;color:var(--muted)}.sold-label input:checked+.sold-text{color:var(--ok);font-weight:700}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:700px}th{text-align:left;background:#f7f9fb;color:#63788a;font-size:10px;font-weight:700;padding:12px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:12px;border-bottom:1px solid #edf1f4;font-size:12px}tbody tr:hover{background:#f8fbfd}.rank{font:800 12px Manrope;color:#1769aa}.name{font-weight:700;color:#1e405d}.sub{font-size:10px;color:#8796a3;margin-top:2px}.money{font:700 12px Manrope;white-space:nowrap}.badge{display:inline-block;background:#edf4f8;color:#42647d;border-radius:20px;padding:3px 8px;font-size:10px}.detail{border:1px solid #cbdbe7;color:#1769aa;background:#fff;padding:6px 9px;border-radius:5px;font-size:10px;cursor:pointer}.bottom{padding:10px 14px;color:#8494a2;font-size:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.empty{text-align:center;padding:34px 15px;color:#718397}.empty b{display:block;color:#29465e;font-size:14px;margin-bottom:5px}.toolbar-right{display:flex;gap:8px;flex-wrap:wrap}
 .modal-bg{display:none;position:fixed;inset:0;background:#071c32a8;padding:18px;overflow:auto;z-index:5}.modal-bg.open{display:block}.modal{max-width:850px;background:#fff;border-radius:10px;margin:28px auto;overflow:hidden}.modal-head{background:var(--navy);color:#fff;padding:17px 20px;display:flex;justify-content:space-between;gap:12px}.modal-head h2{margin:0;font-size:19px}.modal-head p{margin:3px 0 0;color:#c2d5e3;font-size:11px}.close{border:0;background:#ffffff20;color:#fff;border-radius:5px;width:32px;height:32px;font-size:20px;cursor:pointer}.modal-body{padding:18px 20px}.profile{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px}.profile div{background:#f4f7fa;border-radius:6px;padding:10px}.profile small{display:block;color:#7b8d9c;font-size:10px}.profile b{font-size:12px}
 .preview{margin-top:13px;background:#f5f8fb;border:1px solid var(--line);border-radius:7px;padding:12px;font-size:12px}.preview strong{font:700 18px Manrope;color:#104c7d}.progress{height:7px;background:#e6edf2;border-radius:9px;overflow:hidden;margin-top:10px}.progress span{display:block;height:100%;width:0;background:#1769aa;transition:width .2s}
 @media(max-width:650px){.stats{grid-template-columns:1fr}.stat{padding:12px 15px}.stat strong{font-size:22px}h1{font-size:25px}.head{height:62px}.profile{grid-template-columns:repeat(2,1fr)}.tools select{flex:1}.head-right .pill{display:none}.toolbar-right{width:100%}.toolbar-right button{flex:1}}
@@ -133,7 +133,7 @@ td{padding:13px 12px;border-bottom:1px solid #edf1f4;font-size:12px;color:#2b3b5
   <div class="tools"><div class="search"><input id="projectQ" type="search" placeholder="ค้นหา QA / ลูกค้า / รุ่นเครื่อง / สถานที่"></div>
   <select id="projectType"><option value="">ทุกประเภท</option><option value="Project">Project</option><option value="SVC">SVC</option><option value="Pending">รออนุมัติ / รอสินเชื่อ</option><option value="Unpriced">ยังไม่ระบุมูลค่า</option></select>
   <select id="projectSort"><option value="amount">มูลค่าสูงสุด</option><option value="name">ชื่อลูกค้า</option></select></div>
-  <div class="table-scroll"><table><thead><tr><th>ลำดับ</th><th>QA / Ref</th><th>ลูกค้า / สถานที่</th><th>สินค้า / รายละเอียด</th><th>สถานะ / หมายเหตุ</th><th>มูลค่า (บาท)</th></tr></thead><tbody id="projectRows"></tbody></table></div>
+  <div class="table-scroll"><table><thead><tr><th>ลำดับ</th><th>QA / Ref</th><th>ลูกค้า / สถานที่</th><th>สินค้า / รายละเอียด</th><th>สถานะ / หมายเหตุ</th><th class="sold-cell">ขายได้แล้ว</th><th>มูลค่า (บาท)</th></tr></thead><tbody id="projectRows"></tbody></table></div>
   <div class="bottom"><span id="projectCount">0 รายการ</span><span>Source: Project + SVC2027</span></div>
  </section>
  <div class="notice">รายการที่ไม่มีราคาไม่รวมในยอดรวม และแสดงเป็น “ยังไม่ระบุ” · รายการที่ระบุเดือน 2/70 หรือรอสินเชื่อถูกคงสถานะติดตาม</div>
@@ -333,8 +333,17 @@ const projects2027=[
 {ref:"",customer:"บริษัท เทพผดุงพรมะพร้าว จำกัด",site:"โรงงานแม่พลอย · นครปฐม",items:"SVC",amount:null,type:"SVC",status:"ยังไม่ระบุมูลค่า"},
 {ref:"",customer:"บริษัท ไทยเพรซิเดนท์ฟูดส์ จำกัด (มหาชน)",site:"ระยอง",items:"Website / Sales Target",amount:null,type:"Project",status:"เดือน 9/69 · ออกแบบเว็บไซต์ Sales Target"}
 ];
+const PROJECT_SOLD_STORAGE_KEY='tl_laundry_project_sold_2027_v1';
+function projectSoldKey(p){return [p.ref||'',p.customer||'',p.site||'',p.items||''].join('||');}
+function getProjectSold(){
+ try{return JSON.parse(localStorage.getItem(PROJECT_SOLD_STORAGE_KEY)||'{}')||{};}catch(e){return {};}
+}
+function setProjectSold(key,checked){
+ const state=getProjectSold();state[key]=!!checked;
+ try{localStorage.setItem(PROJECT_SOLD_STORAGE_KEY,JSON.stringify(state));}catch(e){$('notice').textContent='บันทึกสถานะในเบราว์เซอร์นี้ไม่สำเร็จ';}
+}
 function renderProjects2027(){
- const q=$('projectQ').value.trim().toLowerCase(),type=$('projectType').value,sort=$('projectSort').value;
+ const q=$('projectQ').value.trim().toLowerCase(),type=$('projectType').value,sort=$('projectSort').value,sold=getProjectSold();
  let list=projects2027.filter(p=>{
   const hay=[p.ref,p.customer,p.site,p.items,p.status,p.type].join(' ').toLowerCase();
   return (!q||hay.includes(q))&&(!type||(type==='Unpriced'?p.amount==null:type==='Pending'?p.type==='Pending':p.type===type));
@@ -343,7 +352,7 @@ function renderProjects2027(){
  const priced=list.filter(p=>Number.isFinite(p.amount));
  const total=priced.reduce((s,p)=>s+p.amount,0),project=priced.filter(p=>p.type!=='SVC').reduce((s,p)=>s+p.amount,0),svc=priced.filter(p=>p.type==='SVC').reduce((s,p)=>s+p.amount,0);
  $('pTotal').textContent=fmt(total);$('pCount').textContent=num(projects2027.length);$('pMachine').textContent=fmt(project);$('pSvc').textContent=fmt(svc);
- $('projectRows').innerHTML=list.map((p,i)=>'<tr><td class="rank">'+(i+1)+'</td><td><b>'+esc(p.ref||'—')+'</b></td><td><div class="name">'+esc(p.customer)+'</div><div class="sub">'+esc(p.site||'')+'</div></td><td><span class="badge">'+esc(p.type)+'</span><div class="sub">'+esc(p.items)+'</div></td><td>'+esc(p.status)+'</td><td class="money">'+(Number.isFinite(p.amount)?fmt(p.amount):'<span class="sub">ยังไม่ระบุ</span>')+'</td></tr>').join('')||'<tr><td colspan="6" class="empty">ไม่พบรายการ</td></tr>';
+ $('projectRows').innerHTML=list.map((p,i)=>{const key=projectSoldKey(p),checked=!!sold[key];return '<tr'+(checked?' class="sold-row"':'')+'><td class="rank">'+(i+1)+'</td><td><b>'+esc(p.ref||'—')+'</b></td><td><div class="name">'+esc(p.customer)+'</div><div class="sub">'+esc(p.site||'')+'</div></td><td><span class="badge">'+esc(p.type)+'</span><div class="sub">'+esc(p.items)+'</div></td><td>'+esc(p.status)+'</td><td class="sold-cell"><label class="sold-label"><input class="sold-check" type="checkbox" data-sold-key="'+esc(key)+'" '+(checked?'checked':'')+'><span class="sold-text">'+(checked?'ขายแล้ว':'ติ๊กเมื่อขายได้')+'</span></label></td><td class="money">'+(Number.isFinite(p.amount)?fmt(p.amount):'<span class="sub">ยังไม่ระบุ</span>')+'</td></tr>';}).join('')||'<tr><td colspan="7" class="empty">ไม่พบรายการ</td></tr>';
  $('projectCount').textContent='แสดง '+num(list.length)+' จาก '+num(projects2027.length)+' รายการ';
 }
 
@@ -491,6 +500,7 @@ $('cancelImport').addEventListener('click',()=>{pendingRows=[];$('importPanel').
 document.querySelectorAll('.nav-link').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
  setView('overview');
  $('q').addEventListener('input',render);$('sort').addEventListener('change',render);$('projectQ').addEventListener('input',renderProjects2027);$('projectType').addEventListener('change',renderProjects2027);$('projectSort').addEventListener('change',renderProjects2027);
+$('projectRows').addEventListener('change',e=>{const input=e.target.closest('.sold-check');if(!input)return;setProjectSold(input.dataset.soldKey,input.checked);const row=input.closest('tr'),label=input.parentElement.querySelector('.sold-text');if(row)row.classList.toggle('sold-row',input.checked);if(label)label.textContent=input.checked?'ขายแล้ว':'ติ๊กเมื่อขายได้';});
 $('refresh').addEventListener('click',async()=>{try{await refreshData()}catch(e){$('notice').textContent='รีเฟรชไม่สำเร็จ: '+e.message}});
 $('backup').addEventListener('click',exportBackup);
 $('close').addEventListener('click',()=>$('modal').classList.remove('open'));
