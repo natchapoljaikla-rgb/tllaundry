@@ -189,6 +189,14 @@ td{padding:13px 12px;border-bottom:1px solid #edf1f4;font-size:12px;color:#2b3b5
 .mobile-data-field{display:grid;grid-template-columns:minmax(92px,36%) minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid #f0f3f6;font-size:13px;line-height:1.5}
 .mobile-data-field:last-child{border-bottom:0}.mobile-data-label{color:#7b8998;font-size:11px;font-weight:600}.mobile-data-value{color:#29465e;overflow-wrap:anywhere;min-width:0}.mobile-data-value .money{font-weight:700;color:#124f7b}
 @media(max-width:780px){.table-scroll{display:none!important}.mobile-table-cards{display:block;padding:4px 10px 14px}.mobile-data-card{font-size:13px}.mobile-data-card button{max-width:100%;white-space:normal}}
+
+/* Project outcome colors: sold = green, lost = red */
+.sold-label input[data-status="sold"]{accent-color:#16834a}
+.sold-label input[data-status="lost"]{accent-color:#d73535}
+.sold-label input[data-status="sold"]:checked+.sold-text{color:#16834a;font-weight:800}
+.sold-label input[data-status="lost"]:checked+.sold-text{color:#d73535;font-weight:800}
+.sold-row .sold-label input[data-status="sold"]:checked{accent-color:#16834a}
+.lost-row .sold-label input[data-status="lost"]:checked{accent-color:#d73535}
 </style>
 </head>
 <body>
