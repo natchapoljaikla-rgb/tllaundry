@@ -197,6 +197,42 @@ td{padding:13px 12px;border-bottom:1px solid #edf1f4;font-size:12px;color:#2b3b5
 .sold-label input[data-status="lost"]:checked+.sold-text{color:#d73535;font-weight:800}
 .sold-row .sold-label input[data-status="sold"]:checked{accent-color:#16834a}
 .lost-row .sold-label input[data-status="lost"]:checked{accent-color:#d73535}
+
+/* Global readability pass: larger, clearer text on desktop and mobile */
+body{font-size:16px;line-height:1.6}
+p,.lead,.notice,.sub,.bottom,.cf-foot{font-size:14px;line-height:1.65}
+h1{font-size:34px;line-height:1.25}
+h2{font-size:26px;line-height:1.3}
+h3{font-size:20px;line-height:1.4}
+button,.btn,.detail,.cf-view,.cf-clear{font-size:15px!important;min-height:44px}
+input,select,textarea{font-size:16px!important;min-height:44px}
+th{font-size:13px!important;line-height:1.5;padding:14px!important}
+td{font-size:15px!important;line-height:1.6;padding:14px!important}
+.rank,.money{font-size:15px!important}
+.badge,.pill,.cf-industry-pill,.cf-record-pill{font-size:13px!important;padding:5px 10px}
+.cf-head h2{font-size:31px}.cf-head p{font-size:15px;line-height:1.65}
+.cf-stat span,.cf-stat small{font-size:14px}.cf-stat strong{font-size:31px}
+.cf-controls input,.cf-controls select{font-size:15px!important}
+.cf-table th{font-size:13px!important}.cf-table td{font-size:15px!important}
+.mobile-data-card-head{font-size:17px}
+.mobile-data-field{font-size:15px;line-height:1.65;padding:9px 0}
+.mobile-data-label{font-size:13px}.mobile-data-value{font-size:15px}
+.inventory-card-model{font-size:21px}.inventory-card-code{font-size:14px}
+.inventory-card-status{font-size:13px}.inventory-card-field span{font-size:13px}
+.inventory-card-field b{font-size:15px;line-height:1.6}
+.modal-head h2{font-size:23px}.modal-head p{font-size:14px}
+.modal-body{font-size:15px;line-height:1.65}.profile small{font-size:13px}.profile b{font-size:16px}
+@media(max-width:780px){
+ body{font-size:16px}
+ h1{font-size:30px}h2{font-size:25px}h3{font-size:19px}
+ .cf-head h2{font-size:28px}.cf-head p{font-size:15px}
+ .cf-stat span,.cf-stat small{font-size:13px}.cf-stat strong{font-size:28px}
+ .mobile-data-card-head{font-size:17px}
+ .mobile-data-field{grid-template-columns:minmax(100px,36%) minmax(0,1fr);font-size:15px}
+ .mobile-data-label{font-size:13px}.mobile-data-value{font-size:15px}
+ th{font-size:13px!important}td{font-size:15px!important}
+ .notice,.sub,.bottom,.cf-foot{font-size:13px}
+}
 </style>
 </head>
 <body>
