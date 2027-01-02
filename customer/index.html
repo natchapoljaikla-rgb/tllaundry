@@ -749,7 +749,7 @@ $('loginForm').addEventListener('submit',async e=>{
  user=data.user;await enterApp();
 });
 $('logout').addEventListener('click',async()=>{await db.auth.signOut();user=null;allRows=[];customers=[]});
-$('upload').addEventListener('click',()=>$('file').click());
+$('upload').addEventListener('click',()=>{if(document.querySelector('.nav-link.active')?.dataset.view==='inventory'){$('inventoryFile').click();return;}$('file').click();});
 $('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{await loadWorkbook(f)}catch(err){alert('อ่านไฟล์ไม่สำเร็จ: '+err.message)}});
 $('confirmImport').addEventListener('click',saveImport);
 $('cancelImport').addEventListener('click',()=>{pendingRows=[];$('importPanel').classList.add('hidden');$('file').value=''});
