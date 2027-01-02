@@ -274,7 +274,7 @@ function renderCommission(){
 function renderAll(){const list=allRows.slice().sort((a,b)=>dateNumber(b.invoice_date)-dateNumber(a.invoice_date));$('allCount').textContent=num(list.length)+' รายการ';$('allRowsTable').innerHTML=list.length?list.map(r=>'<tr><td>'+dateDisplay(r.invoice_date)+'</td><td>'+esc(r.invoice_no)+'</td><td>'+esc(customerCode(r.customer_code))+'</td><td>'+esc(r.customer_name)+'</td><td>'+esc(r.product_code)+'</td><td>'+esc(r.product_name)+'</td><td>'+num(r.quantity)+'</td><td class="money">'+fmt(r.amount_inc_vat)+'</td></tr>').join(''):'<tr><td colspan="8" class="empty">ยังไม่มีข้อมูล</td></tr>';}
 function render(){customers=aggregate(allRows);renderOverview();renderCustomers();renderInvoices();renderProducts();renderCollection();renderCommission();renderAll();renderProjects2027();}
 
-const projects2027=[
+let projects2027=[
 {ref:"47 / QA 6903",customer:"มูลนิธิศาสนาจักรของพระเยซูคริสต์ แห่งวิสุทธิชนยุคสุดท้าย",items:"TTD100.20",amount:190000,type:"Project",status:"ไม่ระบุ"},
 {ref:"28",customer:"บมจ.ซีพีเอฟ (ประเทศไทย) บางปลากด สมุทรปราการ",items:"DX24 E",amount:260000,type:"Project",status:"งบได้เฉพาะเครื่องอบ"},
 {ref:"61",customer:"Siam Feed",items:"RX105, DX24E",amount:450000,type:"Project",status:"ไม่ระบุ"},
@@ -342,17 +342,19 @@ function setProjectSold(key,status){
  const state=getProjectSold();if(status)state[key]=status;else delete state[key];
  try{localStorage.setItem(PROJECT_SOLD_STORAGE_KEY,JSON.stringify(state));}catch(e){$('notice').textContent='บันทึกสถานะในเบราว์เซอร์นี้ไม่สำเร็จ';}
 }
+async function loadProjects2027(){
+ const {data,error}=await db.from('crm_projects').select('*').order('amount',{ascending:false,nullsFirst:false});
+ if(error)throw error;
+ projects2027=(data||[]).map(p=>({id:p.id,ref:p.reference_no||'',customer:p.customer_name,site:p.site||'',items:p.items||'',amount:p.amount==null?null:Number(p.amount),type:p.project_type||'Project',status:p.notes||'',outcome:p.outcome||'pending'}));
+ renderProjects2027();
+}
 function renderProjects2027(){
- const q=$('projectQ').value.trim().toLowerCase(),type=$('projectType').value,sort=$('projectSort').value,sold=getProjectSold();
- let list=projects2027.filter(p=>{
-  const hay=[p.ref,p.customer,p.site,p.items,p.status,p.type].join(' ').toLowerCase();
-  return (!q||hay.includes(q))&&(!type||(type==='Unpriced'?p.amount==null:type==='Pending'?p.type==='Pending':p.type===type));
- });
+ const q=$('projectQ').value.trim().toLowerCase(),type=$('projectType').value,sort=$('projectSort').value;
+ let list=projects2027.filter(p=>{const hay=[p.ref,p.customer,p.site,p.items,p.status,p.type].join(' ').toLowerCase();return (!q||hay.includes(q))&&(!type||(type==='Unpriced'?p.amount==null:type==='Pending'?p.type==='Pending':p.type===type));});
  list.sort((a,b)=>sort==='name'?a.customer.localeCompare(b.customer,'th'):(b.amount??-1)-(a.amount??-1));
- const priced=list.filter(p=>Number.isFinite(p.amount));
- const total=priced.reduce((s,p)=>s+p.amount,0),project=priced.filter(p=>p.type!=='SVC').reduce((s,p)=>s+p.amount,0),svc=priced.filter(p=>p.type==='SVC').reduce((s,p)=>s+p.amount,0);
+ const priced=list.filter(p=>Number.isFinite(p.amount)),total=priced.reduce((s,p)=>s+p.amount,0),project=priced.filter(p=>p.type!=='SVC').reduce((s,p)=>s+p.amount,0),svc=priced.filter(p=>p.type==='SVC').reduce((s,p)=>s+p.amount,0);
  $('pTotal').textContent=fmt(total);$('pCount').textContent=num(projects2027.length);$('pMachine').textContent=fmt(project);$('pSvc').textContent=fmt(svc);
- $('projectRows').innerHTML=list.map((p,i)=>{const key=projectSoldKey(p),status=sold[key]===true?'sold':sold[key]||'',isSold=status==='sold',isLost=status==='lost';return '<tr'+(isSold?' class="sold-row"':isLost?' class="lost-row"':'')+'><td class="rank">'+(i+1)+'</td><td><b>'+esc(p.ref||'—')+'</b></td><td><div class="name">'+esc(p.customer)+'</div><div class="sub">'+esc(p.site||'')+'</div></td><td><span class="badge">'+esc(p.type)+'</span><div class="sub">'+esc(p.items)+'</div></td><td>'+esc(p.status)+'</td><td class="sold-cell"><label class="sold-label"><input class="sold-check" type="checkbox" data-sold-key="'+esc(key)+'" data-status="sold" '+(isSold?'checked':'')+'><span class="sold-text">'+(isSold?'ขายแล้ว':'ขายได้')+'</span></label></td><td class="sold-cell"><label class="sold-label"><input class="sold-check" type="checkbox" data-sold-key="'+esc(key)+'" data-status="lost" '+(isLost?'checked':'')+'><span class="sold-text">'+(isLost?'ขายไม่ได้':'ขายไม่ได้')+'</span></label></td><td class="money">'+(Number.isFinite(p.amount)?fmt(p.amount):'<span class="sub">ยังไม่ระบุ</span>')+'</td></tr>';}).join('')||'<tr><td colspan="8" class="empty">ไม่พบรายการ</td></tr>';
+ $('projectRows').innerHTML=list.map((p,i)=>{const isSold=p.outcome==='sold',isLost=p.outcome==='lost';return '<tr'+(isSold?' class="sold-row"':isLost?' class="lost-row':'')+'><td class="rank">'+(i+1)+'</td><td><b>'+esc(p.ref||'—')+'</b></td><td><div class="name">'+esc(p.customer)+'</div><div class="sub">'+esc(p.site||'')+'</div></td><td><span class="badge">'+esc(p.type)+'</span><div class="sub">'+esc(p.items)+'</div></td><td>'+esc(p.status||'')+'</td><td class="sold-cell"><label class="sold-label"><input class="sold-check" type="checkbox" data-project-id="'+esc(p.id)+'" data-status="sold" '+(isSold?'checked':'')+'><span class="sold-text">'+(isSold?'ขายแล้ว':'ขายได้')+'</span></label></td><td class="sold-cell"><label class="sold-label"><input class="sold-check" type="checkbox" data-project-id="'+esc(p.id)+'" data-status="lost" '+(isLost?'checked':'')+'><span class="sold-text">ขายไม่ได้</span></label></td><td class="money">'+(Number.isFinite(p.amount)?fmt(p.amount):'<span class="sub">ยังไม่ระบุ</span>')+'</td></tr>';}).join('')||'<tr><td colspan="8" class="empty">ไม่พบรายการ</td></tr>';
  $('projectCount').textContent='แสดง '+num(list.length)+' จาก '+num(projects2027.length)+' รายการ';
 }
 
@@ -370,7 +372,7 @@ function showCustomer(c){
 }
 async function refreshData(){
  $('notice').textContent='กำลังโหลดข้อมูลจากฐานข้อมูลออนไลน์...';
- allRows=await readAllRows();render();
+ allRows=await readAllRows();await loadProjects2027();render();
  $('notice').textContent=allRows.length?'เชื่อมต่อฐานข้อมูลแล้ว · '+num(allRows.length)+' รายการขายถูกเก็บไว้ในระบบออนไลน์':'เชื่อมต่อฐานข้อมูลแล้ว · ยังไม่มีข้อมูล กรุณานำเข้าไฟล์ Excel ครั้งแรก';
 }
 function excelDateParts(value){
@@ -500,7 +502,7 @@ $('cancelImport').addEventListener('click',()=>{pendingRows=[];$('importPanel').
 document.querySelectorAll('.nav-link').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
  setView('overview');
  $('q').addEventListener('input',render);$('sort').addEventListener('change',render);$('projectQ').addEventListener('input',renderProjects2027);$('projectType').addEventListener('change',renderProjects2027);$('projectSort').addEventListener('change',renderProjects2027);
-$('projectRows').addEventListener('change',e=>{const input=e.target.closest('.sold-check');if(!input)return;const key=input.dataset.soldKey,status=input.dataset.status;setProjectSold(key,input.checked?status:'');renderProjects2027();});
+$('projectRows').addEventListener('change',async e=>{const input=e.target.closest('.sold-check');if(!input)return;const p=projects2027.find(x=>x.id===input.dataset.projectId);if(!p)return;const outcome=input.checked?input.dataset.status:'pending';const {error}=await db.from('crm_projects').update({outcome,updated_at:new Date().toISOString()}).eq('id',p.id);if(error){$('notice').textContent='บันทึกสถานะไม่สำเร็จ: '+error.message;return;}p.outcome=outcome;renderProjects2027();});
 $('refresh').addEventListener('click',async()=>{try{await refreshData()}catch(e){$('notice').textContent='รีเฟรชไม่สำเร็จ: '+e.message}});
 $('backup').addEventListener('click',exportBackup);
 $('close').addEventListener('click',()=>$('modal').classList.remove('open'));
