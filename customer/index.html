@@ -407,6 +407,16 @@ function renderProjects2027(){
  $('projectCount').textContent='แสดง '+num(list.length)+' จาก '+num(projects2027.length)+' รายการ';
 }
 
+function formatServiceDate(value){
+ if(!value)return '';
+ const m=String(value).trim().match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})(.*)$/);
+ if(!m)return String(value);
+ let first=+m[1],second=+m[2],year=m[3],day,month;
+ if(first>12&&second<=12){day=first;month=second;}
+ else if(second>12&&first<=12){month=first;day=second;}
+ else {day=first;month=second;}
+ return day+'/'+month+'/'+year+m[4];
+}
 function serviceDateValue(value){
  if(!value)return 0;
  const m=String(value).trim().match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
@@ -439,7 +449,7 @@ function renderCustomerFlow(){
  const sq=($('cfServiceSearch')?.value||'').trim().toLowerCase(),st=$('cfServiceType')?.value||'',ssv=$('cfServiceStatus')?.value||'';
  const ss=crmServices.filter(x=>(!sq||[x.customer_name,x.summary,x.issue,x.model,x.staff,x.serial].join(' ').toLowerCase().includes(sq))&&(!st||x.service_type===st)&&(!ssv||x.status===ssv));
  $('crmServiceCount').textContent=num(ss.length)+' รายการ';
- $('crmServiceRows').innerHTML=ss.map(x=>'<tr><td>'+esc(x.event_timestamp||'—')+'</td><td><b>'+esc(x.customer_name||x.contact||'ไม่ระบุชื่อลูกค้า')+'</b></td><td>'+esc(x.service_type||'—')+'</td><td>'+esc(x.model||'—')+'</td><td>'+esc(x.summary||x.issue||'—')+'</td><td><span class="cf-record-pill">'+esc(x.status||'—')+'</span></td><td>'+esc(x.staff||'—')+'</td></tr>').join('')||'<tr><td colspan="7" class="empty">ไม่พบประวัติงานบริการ</td></tr>';
+ $('crmServiceRows').innerHTML=ss.map(x=>'<tr><td>'+esc(formatServiceDate(x.event_timestamp)||'—')+'</td><td><b>'+esc(x.customer_name||x.contact||'ไม่ระบุชื่อลูกค้า')+'</b></td><td>'+esc(x.service_type||'—')+'</td><td>'+esc(x.model||'—')+'</td><td>'+esc(x.summary||x.issue||'—')+'</td><td><span class="cf-record-pill">'+esc(x.status||'—')+'</span></td><td>'+esc(x.staff||'—')+'</td></tr>').join('')||'<tr><td colspan="7" class="empty">ไม่พบประวัติงานบริการ</td></tr>';
  const chips=[...new Set(crmCustomers.map(x=>x.category).filter(Boolean))].map(cat=>'<button class="cf-chip '+(industry===cat?'active':'')+'" data-industry="'+esc(cat)+'">'+esc(cat)+' '+num(crmCustomers.filter(x=>x.category===cat).length)+'</button>').join('');
  $('cfChips').innerHTML=chips;
 }
