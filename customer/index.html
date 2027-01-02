@@ -181,6 +181,14 @@ td{padding:13px 12px;border-bottom:1px solid #edf1f4;font-size:12px;color:#2b3b5
 .cf-table{border-collapse:separate;border-spacing:0;width:100%}.cf-table th{font-size:13px;font-weight:700;white-space:nowrap}.cf-table td{font-size:14px;line-height:1.55}
 .inventory-mobile-cards{display:none;padding:4px 12px 14px}.inventory-card{background:#fff;border:1px solid #dfe7ee;border-radius:13px;padding:15px;margin:8px 0;box-shadow:0 2px 8px #19395708}.inventory-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-bottom:10px;border-bottom:1px solid #edf1f4}.inventory-card-model{font-size:19px;font-weight:800;color:#173b5b}.inventory-card-code{font-size:12px;color:#718397;margin-top:3px}.inventory-card-status{font-size:12px;font-weight:700;color:#155f91;background:#edf6fb;border-radius:20px;padding:5px 9px;max-width:48%;text-align:center}.inventory-card-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;padding-top:12px}.inventory-card-field{min-width:0}.inventory-card-field.wide{grid-column:1/-1}.inventory-card-field span{display:block;font-size:11px;color:#8290a0;margin-bottom:2px}.inventory-card-field b{display:block;font-size:13px;color:#29465e;line-height:1.5;overflow-wrap:anywhere}.inventory-card-price{color:#124f7b!important;font-size:14px!important}
 @media(max-width:780px){.inventory-table-scroll{display:none}.inventory-mobile-cards{display:block}.cf-resultline{font-size:12px;flex-wrap:wrap}.cf-controls button{width:100%;min-height:44px}.cf-controls input,.cf-controls select{font-size:15px}}
+
+/* Universal mobile table-to-card layout for every workspace section */
+.mobile-table-cards{display:none}
+.mobile-data-card{background:#fff;border:1px solid #dfe7ee;border-radius:13px;padding:14px;margin:9px 0;box-shadow:0 2px 8px #19395708;min-width:0}
+.mobile-data-card-head{font-size:15px;font-weight:800;color:#173b5b;padding-bottom:9px;margin-bottom:8px;border-bottom:1px solid #edf1f4;overflow-wrap:anywhere}
+.mobile-data-field{display:grid;grid-template-columns:minmax(92px,36%) minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid #f0f3f6;font-size:13px;line-height:1.5}
+.mobile-data-field:last-child{border-bottom:0}.mobile-data-label{color:#7b8998;font-size:11px;font-weight:600}.mobile-data-value{color:#29465e;overflow-wrap:anywhere;min-width:0}.mobile-data-value .money{font-weight:700;color:#124f7b}
+@media(max-width:780px){.table-scroll{display:none!important}.mobile-table-cards{display:block;padding:4px 10px 14px}.mobile-data-card{font-size:13px}.mobile-data-card button{max-width:100%;white-space:normal}}
 </style>
 </head>
 <body>
@@ -780,5 +788,31 @@ $('backup').addEventListener('click',exportBackup);
 $('close').addEventListener('click',()=>$('modal').classList.remove('open'));
 $('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').classList.remove('open')});
 initialise().catch(e=>{$('configMissing').classList.remove('hidden');$('configMissing').querySelector('.alert').textContent='เริ่มต้นระบบไม่สำเร็จ: '+e.message});
+
+// Convert all data tables into readable cards on mobile, across every section.
+(function(){
+ const cleanText=e=>(e?.textContent||'').replace(/\\s+/g,' ').trim();
+ function buildCards(table){
+  if(!table||!table.querySelector('tbody'))return;
+  const headers=[...table.querySelectorAll('thead tr:last-child th')].map((th,i)=>cleanText(th)||('ข้อมูล '+(i+1)));
+  if(!headers.length)return;
+  let cards=table._mobileCards;
+  if(!cards){cards=document.createElement('div');cards.className='mobile-table-cards';table._mobileCards=cards;const host=table.closest('.table-scroll')||table;host.insertAdjacentElement('afterend',cards);}
+  const rows=[...table.querySelectorAll('tbody tr')];
+  cards.innerHTML=rows.map((tr,ri)=>{
+   const cells=[...tr.children];
+   if(cells.length===1&&cells[0].colSpan>1)return '<article class="mobile-data-card"><div class="mobile-data-card-head">'+(cleanText(cells[0])||'ไม่มีข้อมูล')+'</div></article>';
+   const fields=cells.map((td,i)=>({label:headers[i]||('ข้อมูล '+(i+1)),html:td.innerHTML,plain:cleanText(td)})).filter(x=>x.plain||x.html.includes('button'));
+   if(!fields.length)return '';
+   const headIndex=fields.findIndex(x=>/รุ่น|ลูกค้า|customer|organization|part no|qa \/ ref|เลขที่ iv|วันที่|อันดับ/i.test(x.label));
+   const head=headIndex>=0?fields[headIndex].plain:('รายการที่ '+(ri+1));
+   return '<article class="mobile-data-card"><div class="mobile-data-card-head">'+head+'</div>'+fields.map((x,i)=>'<div class="mobile-data-field"><div class="mobile-data-label">'+x.label+'</div><div class="mobile-data-value">'+x.html+'</div></div>').join('')+'</article>';
+  }).join('');
+ }
+ function scan(root){(root||document).querySelectorAll('table').forEach(buildCards);}
+ scan(document);
+ const observer=new MutationObserver(records=>{for(const r of records){if(r.target?.closest){const t=r.target.closest('table');if(t)buildCards(t);}r.addedNodes?.forEach(n=>{if(n.nodeType===1){if(n.matches?.('table'))buildCards(n);scan(n);}});}});
+ observer.observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
 </script>
 </body></html>
