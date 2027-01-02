@@ -108,7 +108,7 @@ td{padding:13px 12px;border-bottom:1px solid #edf1f4;font-size:12px;color:#2b3b5
 <section id="loginSection" class="wrap hidden"><div class="login-wrap"><div class="eyebrow">SECURE CUSTOMER DATABASE</div><h2>เข้าสู่ระบบ</h2><p>ข้อมูลลูกค้าจะเปิดให้เฉพาะบัญชีที่ได้รับอนุญาตเท่านั้น</p><form id="loginForm"><div class="field"><label for="email">อีเมล</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">รหัสผ่าน</label><input id="password" type="password" autocomplete="current-password" required></div><button id="loginButton" class="btn" type="submit" style="width:100%">เข้าสู่ระบบ</button></form><div id="loginMessage" class="alert hidden"></div></div></section>
 <div id="appSection" class="app-shell hidden">
 <aside class="sidebar"><div class="side-brand"><div class="side-mark">TL</div><div><b>TL LAUNDRY</b><small>MASTER CUSTOMER REPORT</small></div></div><div class="side-caption">WORKSPACE</div><nav class="side-nav" aria-label="เมนูรายงาน">
-<button class="nav-link active" data-view="overview"><span>▦</span> ภาพรวม Dashboard</button><button class="nav-link" data-view="customers"><span>♙</span> ฐานข้อมูลลูกค้า</button><button class="nav-link" data-view="invoices"><span>▤</span> ประวัติใบ IV</button><button class="nav-link" data-view="products"><span>▣</span> สินค้าและยอดขาย</button><button class="nav-link" data-view="collection"><span>฿</span> ติดตามการเก็บเงิน</button><button class="nav-link" data-view="commission"><span>◇</span> Commission Center</button><button class="nav-link" data-view="all"><span>☷</span> รายการทั้งหมด</button></nav><div class="side-foot"><span class="status-dot"></span> เชื่อมต่อฐานข้อมูลออนไลน์</div></aside>
+<button class="nav-link active" data-view="overview"><span>▦</span> ภาพรวม Dashboard</button><button class="nav-link" data-view="customers"><span>♙</span> ฐานข้อมูลลูกค้า</button><button class="nav-link" data-view="invoices"><span>▤</span> ประวัติใบ IV</button><button class="nav-link" data-view="products"><span>▣</span> สินค้าและยอดขาย</button><button class="nav-link" data-view="collection"><span>฿</span> ติดตามการเก็บเงิน</button><button class="nav-link" data-view="commission"><span>◇</span> Commission Center</button><button class="nav-link" data-view="projects"><span>▥</span> PROJECT + SVC 2027</button><button class="nav-link" data-view="all"><span>☷</span> รายการทั้งหมด</button></nav><div class="side-foot"><span class="status-dot"></span> เชื่อมต่อฐานข้อมูลออนไลน์</div></aside>
 <div class="workspace"><div class="topbar"><div><div class="eyebrow">TL LAUNDRY · SALES INTELLIGENCE</div><h1 id="pageTitle">Sales Dashboard</h1><p id="pageSubtitle">ภาพรวมฐานข้อมูลลูกค้าและยอดขายจาก DATA COM</p></div><div class="top-actions"><span class="updated-pill">อัปเดตจากไฟล์ต้นฉบับ</span><button id="refresh" class="btn light">รีเฟรช</button><button id="backup" class="btn light">สำรอง CSV</button><button id="upload" class="btn">อัปเดตจาก Excel</button><button id="logout" class="btn light">ออกจากระบบ</button><input id="file" type="file" accept=".xlsx,.xls" hidden></div></div>
 <main class="dashboard-content"><div id="notice" class="notice">กำลังโหลดข้อมูล...</div>
 <section class="view-section" data-panel="overview"><div class="stats stats-four">
@@ -119,7 +119,26 @@ td{padding:13px 12px;border-bottom:1px solid #edf1f4;font-size:12px;color:#2b3b5
 <section class="view-section hidden" data-panel="invoices"><section class="panel data-panel"><div class="panel-title"><h2>ประวัติใบ IV</h2><span id="invoiceCount">0 ใบ</span></div><div class="table-scroll"><table><thead><tr><th>วันที่เปิด IV</th><th>เลขที่ IV</th><th>รหัสลูกค้า</th><th>ชื่อลูกค้า</th><th>จำนวนรายการ</th><th>ยอดรวม VAT</th></tr></thead><tbody id="invoiceRows"><tr><td colspan="6" class="empty">ยังไม่มีข้อมูล</td></tr></tbody></table></div></section></section>
 <section class="view-section hidden" data-panel="products"><section class="panel data-panel"><div class="panel-title"><h2>สินค้าและยอดขาย</h2><span id="productCount">0 รุ่น</span></div><div class="table-scroll"><table><thead><tr><th>อันดับ</th><th>รุ่นสินค้า</th><th>รหัสสินค้า</th><th>จำนวน</th><th>จำนวน IV</th><th>ยอดรวม VAT</th></tr></thead><tbody id="productRows"><tr><td colspan="6" class="empty">ยังไม่มีข้อมูล</td></tr></tbody></table></div></section></section>
 <section class="view-section hidden" data-panel="collection"><section class="panel data-panel"><div class="panel-title"><h2>ติดตามการเก็บเงิน</h2><span id="collectionCount">0 ใบ</span></div><div class="table-scroll"><table><thead><tr><th>วันที่เปิด IV</th><th>เลขที่ IV</th><th>รหัสลูกค้า</th><th>ชื่อลูกค้า</th><th>สถานะเก็บเงิน</th><th>วันที่เก็บเงิน</th><th>ยอดรวม VAT</th></tr></thead><tbody id="collectionRows"><tr><td colspan="7" class="empty">ยังไม่มีข้อมูล</td></tr></tbody></table></div></section></section>
-<section class="view-section hidden" data-panel="commission"><div class="stats stats-commission"><div class="stat"><span>ยอดคอมมิชชั่นรวม</span><strong id="mCommission">—</strong><small>ตามข้อมูล DATA COM</small></div><div class="stat"><span>ยอด SVC 50%</span><strong id="mSvc">—</strong><small>ตามข้อมูล DATA COM</small></div><div class="stat"><span>รายการมีคอมมิชชั่น</span><strong id="mCommissionRows">—</strong><small>รายการที่มียอดคอมมิชชั่น</small></div></div><section class="panel data-panel"><div class="panel-title"><h2>รายละเอียดคอมมิชชั่นแยกตามลูกค้า</h2></div><div class="table-scroll"><table><thead><tr><th>รหัสลูกค้า</th><th>ชื่อลูกค้า</th><th>จำนวนรายการ</th><th>Com 100%</th><th>SVC 50%</th></tr></thead><tbody id="commissionRows"><tr><td colspan="5" class="empty">ยังไม่มีข้อมูล</td></tr></tbody></table></div></section></section>
+<section class="view-section hidden" data-panel="commission"><div class="stats stats-commission"><div class="stat"><span>ยอดคอมมิชชั่นรวม</span><strong id="mCommission">—</strong><small>ตามข้อมูล DATA COM</small></div><div class="stat"><span>ยอด SVC 50%</span><strong id="mSvc">—</strong><small>ตามข้อมูล DATA COM</small></div><div class="stat"><span>รายการมีคอมมิชชั่น</span><strong id="mCommissionRows">—</strong><small>รายการที่มียอดคอมมิชชั่น</small></div></div><section class="panel data-panel"><div class="panel-title"><h2>รายละเอียดคอมมิชชั่นแยกตามลูกค้า</h2></div><div class="table-scroll"><table><thead><tr><th>รหัสลูกค้า</th><th>ชื่อลูกค้า</th><th>จำนวนรายการ</th><th>Com 100%</th><th>SVC 50%</th></tr></thead><tbody id="commissionRows"><tr><td colspan="5" class="empty">ยังไม่มีข้อมูล</td></tr></tbody></table></div></section>
+
+<section class="view-section hidden" data-panel="projects">
+ <div class="stats stats-four">
+  <div class="stat"><span>มูลค่ารายการที่ระบุราคา</span><strong id="pTotal">฿0</strong><small>รวมรายการที่มีมูลค่า</small></div>
+  <div class="stat"><span>จำนวนรายการ</span><strong id="pCount">0</strong><small>รายการจากข้อมูลที่ส่งมา</small></div>
+  <div class="stat"><span>มูลค่า Project</span><strong id="pMachine">฿0</strong><small>ไม่รวม SVC</small></div>
+  <div class="stat"><span>มูลค่า SVC</span><strong id="pSvc">฿0</strong><small>เฉพาะรายการมีราคา</small></div>
+ </div>
+ <section class="panel data-panel">
+  <div class="panel-title"><h2>PROJECT + SVC 2027</h2><span>Sales Pipeline</span></div>
+  <div class="tools"><div class="search"><input id="projectQ" type="search" placeholder="ค้นหา QA / ลูกค้า / รุ่นเครื่อง / สถานที่"></div>
+  <select id="projectType"><option value="">ทุกประเภท</option><option value="Project">Project</option><option value="SVC">SVC</option><option value="Pending">รออนุมัติ / รอสินเชื่อ</option><option value="Unpriced">ยังไม่ระบุมูลค่า</option></select>
+  <select id="projectSort"><option value="amount">มูลค่าสูงสุด</option><option value="name">ชื่อลูกค้า</option></select></div>
+  <div class="table-scroll"><table><thead><tr><th>ลำดับ</th><th>QA / Ref</th><th>ลูกค้า / สถานที่</th><th>สินค้า / รายละเอียด</th><th>สถานะ / หมายเหตุ</th><th>มูลค่า (บาท)</th></tr></thead><tbody id="projectRows"></tbody></table></div>
+  <div class="bottom"><span id="projectCount">0 รายการ</span><span>Source: Project + SVC2027</span></div>
+ </section>
+ <div class="notice">รายการที่ไม่มีราคาไม่รวมในยอดรวม และแสดงเป็น “ยังไม่ระบุ” · รายการที่ระบุเดือน 2/70 หรือรอสินเชื่อถูกคงสถานะติดตาม</div>
+</section>
+</section>
 <section class="view-section hidden" data-panel="all"><section class="panel data-panel"><div class="panel-title"><h2>รายการขายทั้งหมด</h2><span id="allCount">0 รายการ</span></div><div class="table-scroll"><table><thead><tr><th>วันที่</th><th>เลขที่ IV</th><th>รหัสลูกค้า</th><th>ชื่อลูกค้า</th><th>รหัสสินค้า</th><th>รายการสินค้า</th><th>จำนวน</th><th>ยอดรวม VAT</th></tr></thead><tbody id="allRowsTable"><tr><td colspan="8" class="empty">ยังไม่มีข้อมูล</td></tr></tbody></table></div></section></section>
 <div id="importPanel" class="preview hidden"><div><b>ตรวจสอบไฟล์ก่อนบันทึก</b></div><p id="previewText"></p><div class="toolbar-right"><button id="cancelImport" class="btn light">ยกเลิก</button><button id="confirmImport" class="btn">ยืนยันอัปเดตฐานข้อมูล</button></div><div id="progressText" class="sub"></div><div class="progress"><span id="progressBar"></span></div></div>
 </main></div></div>
@@ -254,10 +273,84 @@ function renderCommission(){
  $('commissionRows').innerHTML=list.length?list.map(c=>'<tr><td>'+esc(c.code)+'</td><td>'+esc(c.name)+'</td><td>'+num(c.count)+'</td><td class="money">'+fmt(c.commission)+'</td><td class="money">'+fmt(c.svc)+'</td></tr>').join(''):'<tr><td colspan="5" class="empty">ยังไม่มีข้อมูล</td></tr>';
 }
 function renderAll(){const list=allRows.slice().sort((a,b)=>dateNumber(b.invoice_date)-dateNumber(a.invoice_date));$('allCount').textContent=num(list.length)+' รายการ';$('allRowsTable').innerHTML=list.length?list.map(r=>'<tr><td>'+dateDisplay(r.invoice_date)+'</td><td>'+esc(r.invoice_no)+'</td><td>'+esc(customerCode(r.customer_code))+'</td><td>'+esc(r.customer_name)+'</td><td>'+esc(r.product_code)+'</td><td>'+esc(r.product_name)+'</td><td>'+num(r.quantity)+'</td><td class="money">'+fmt(r.amount_inc_vat)+'</td></tr>').join(''):'<tr><td colspan="8" class="empty">ยังไม่มีข้อมูล</td></tr>';}
-function render(){customers=aggregate(allRows);renderOverview();renderCustomers();renderInvoices();renderProducts();renderCollection();renderCommission();renderAll();}
+function render(){customers=aggregate(allRows);renderOverview();renderCustomers();renderInvoices();renderProducts();renderCollection();renderCommission();renderAll();renderProjects2027();}
+
+const projects2027=[
+{ref:"47 / QA 6903",customer:"มูลนิธิศาสนาจักรของพระเยซูคริสต์ แห่งวิสุทธิชนยุคสุดท้าย",items:"TTD100.20",amount:190000,type:"Project",status:"ไม่ระบุ"},
+{ref:"28",customer:"บมจ.ซีพีเอฟ (ประเทศไทย) บางปลากด สมุทรปราการ",items:"DX24 E",amount:260000,type:"Project",status:"งบได้เฉพาะเครื่องอบ"},
+{ref:"61",customer:"Siam Feed",items:"RX105, DX24E",amount:450000,type:"Project",status:"ไม่ระบุ"},
+{ref:"53 / QA 6810",customer:"โรงแรมสองพันบุรี",items:"PC60",amount:320000,type:"Project",status:"ไม่ระบุ"},
+{ref:"QA 6904",customer:"โรงพยาบาลร่มฉัตร",items:"PC60 280,000 · DX34 280,000",amount:560000,type:"Project",status:"แสดงยอดแยกเครื่อง"},
+{ref:"QA 6904087",customer:"ALLIED METALS (THAILAND) COMPANY LIMITED",site:"Aman Villa 9 at Amanpuri · Phuket",items:"SPA821/S",amount:302500,type:"Project",status:"ไม่ระบุ"},
+{ref:"QA 6905020",customer:"หจก.ซีอาร์ดี เป่าขวด",items:"PC60 · DX24 · FI200.33",amount:1110000,type:"Project",status:"ไม่ระบุ"},
+{ref:"QA 6906040",customer:"องค์การเภสัชกรรม",items:"PC30_3p",amount:265000,type:"Project",status:"ไม่ระบุ"},
+{ref:"QA 6906072",customer:"ร้านคงมั่น กรุ๊ป",items:"DX16G",amount:150000,type:"Project",status:"ไม่ระบุ"},
+{ref:"QA 6907030",customer:"Khun Chu",items:"TTD-YQI3000",amount:750000,type:"Project",status:"ไม่ระบุ"},
+{ref:"QA 6906047",customer:"NOVOTEL BANGKOK IMPACT",items:"PC60-2",amount:640000,type:"Project",status:"ไม่ระบุ"},
+{ref:"QA 6907001",customer:"บริษัท โรงพยาบาลไทยนครินทร์ จำกัด (มหาชน)",items:"GL35-4",amount:960000,type:"Project",status:"ไม่ระบุ"},
+{ref:"QA 6907073",customer:"บริษัท แอ็ลไลด์ เม็ททัลส์ (ไทยแลนด์) จำกัด",site:"DS300 One Bangkok H2B · PATHOM HOUSE",items:"DS300",amount:840000,type:"Project",status:"สถานที่โครงการตามต้นฉบับ"},
+{ref:"QA 6908024",customer:"บริษัท โฮเต็ล 78 จำกัด",items:"DX16G",amount:150000,type:"Project",status:"ไม่ระบุ"},
+{ref:"QA 6908112",customer:"บริษัท ซีพีเอฟ (ประเทศไทย) จำกัด (มหาชน)",site:"Plant 5601 · สระบุรี",items:"DX24",amount:325000,type:"Project",status:"รายการ (1)"},
+{ref:"QA 6908111",customer:"บริษัท ซีพีเอฟ (ประเทศไทย) จำกัด (มหาชน)",site:"Plant7391_5002 · โคราช",items:"PC60",amount:225000,type:"Project",status:"รายการ (1)"},
+{ref:"QA 6908064",customer:"บริษัท โฮเทล รอยัล บางกอก (ไทยแลนด์) จำกัด",items:"Stax-x 30 310,000 · PC30_DX16E 500,000",amount:810000,type:"Project",status:"สองชุดสินค้าตามราคาที่แจ้ง"},
+{ref:"QA 6909061",customer:"บริษัท ซีพีเอฟ (ประเทศไทย) จำกัด (มหาชน)",items:"PC60 · DX34S Min2",amount:700000,type:"Project",status:"ไม่ระบุ"},
+{ref:"QA 6908113",customer:"Klean Wash",items:"M781",amount:350000,type:"Project",status:"ไม่ระบุ"},
+{ref:"QA 6909096",customer:"บริษัท กริฟฟิทท์แลบอราทอรี่ส์ จำกัด",items:"PC30 270,000 · DX24E 250,000",amount:520000,type:"Project",status:"สองเครื่องตามราคาที่แจ้ง"},
+{ref:"QA 6908111 / 26000956",customer:"บริษัท ซีพีเอฟ (ประเทศไทย) จำกัด (มหาชน)",site:"โคราช",items:"PC60",amount:300000,type:"Project",status:"รหัสอ้างอิงย่อย"},
+{ref:"QA 6908112 / 26002476",customer:"บริษัท ซีพีเอฟ (ประเทศไทย) จำกัด (มหาชน)",site:"สระบุรี",items:"DX24",amount:190500,type:"Project",status:"รหัสอ้างอิงย่อย"},
+{ref:"QA 6910081 / 26004999",customer:"บริษัท ซีพีเอฟ (ประเทศไทย) จำกัด (มหาชน)",site:"บางนา",items:"TTD-GDZ 50",amount:270000,type:"Project",status:"รหัสอ้างอิงย่อย"},
+{ref:"QA 6908112",customer:"บริษัท ซีพีเอฟ (ประเทศไทย) จำกัด (มหาชน)",site:"วังม่วง · สระบุรี",items:"DX24",amount:185000,type:"Project",status:"แยกสถานที่ตามที่แจ้ง"},
+{ref:"QA 6911039",customer:"BEE Engineering Group · Mr.Peace",items:"IR50-320 S",amount:1960000,type:"Project",status:"ไม่ระบุ"},
+{ref:"QA 6911038",customer:"บริษัท เชนโรงซักรีด จำกัด",items:"FL200.33",amount:410000,type:"Project",status:"ไม่ระบุ"},
+{ref:"QA 6912037",customer:"คุณ จิรสุดา จันทร์สุข",items:"PC60",amount:350000,type:"Project",status:"ไม่ระบุ"},
+{ref:"QA 6911080",customer:"บริษัท แอ็ลไลด์ เม็ททัลส์ (ไทยแลนด์) จำกัด",items:"DS300 · THERMOPATCH HIQ-EOS-2",amount:null,type:"Project",status:"ยังไม่ระบุมูลค่า"},
+{ref:"QA 6911064",customer:"MP Laundry Express",items:"DX34G",amount:285000,type:"Project",status:"ไม่ระบุ"},
+{ref:"QA 6912082",customer:"บริษัท ไทย อินาบะ ฟูดส์ จำกัด",items:"RX350 · DX55E",amount:1600000,type:"Project",status:"ไม่ระบุ"},
+{ref:"QA 6912092",customer:"แม่สอด ซิตีฮิลล์ โฮเต็ล แอนด์ รีสอร์ท",items:"FL200.3",amount:415800,type:"Project",status:"ไม่ระบุ"},
+{ref:"QA 6912093",customer:"บริษัท แอ็ลไลด์ เม็ททัลส์ (ไทยแลนด์) จำกัด",items:"DS300 (600 slots)",amount:812500,type:"Project",status:"ไม่ระบุ"},
+{ref:"",customer:"โรงแรมเชียงขวางวิว",items:"PC60 × 2 · DX24 × 3 · IR50-320 × 1",amount:4045200,type:"Project",status:"จำนวนเครื่องตามที่แจ้ง"},
+{ref:"QA 6910044",customer:"บริษัท ยัวซ่าแบตเตอรี่ ประเทศไทย จำกัด (มหาชน)",items:"PC60 · DX34E",amount:1360000,type:"Project",status:"ไม่ระบุ"},
+{ref:"QA 6910043",customer:"บริษัท แมกเนคอมพ์ พรีซิชั่น เทคโนโลยี จำกัด (มหาชน)",items:"DX34E",amount:355000,type:"Project",status:"ไม่ระบุ"},
+{ref:"QA 6910085",customer:"บริษัท เซ็นทรัล ฟู้ด รีเทล จำกัด",site:"สาขาเอฟดีซี",items:"STAX-X SS50",amount:395000,type:"Project",status:"ไม่ระบุ"},
+{ref:"QA 6910113",customer:"บริษัท สยามคูโบต้า จำกัด",items:"PC60E",amount:440000,type:"Project",status:"ไม่ระบุ"},
+{ref:"QA 6907029",customer:"บริษัท ลานนาเกษตรอุตสาหกรรม จำกัด",items:"TTD-SXT250 · DX34S",amount:1540000,type:"Project",status:"ไม่ระบุ"},
+{ref:"QA 6803017",customer:"ห้างหุ้นส่วนจำกัด คิซาร์ ชีราซ",items:"XGQ50 600,000 · HG100 600,000",amount:1200000,type:"Project",status:"แสดงมูลค่าแยกเครื่อง"},
+{ref:"QA 6911017",customer:"สถานพินิจและคุ้มครองเด็กและเยาวชนจังหวัดอุบลราชธานี",items:"PC60 250,467.29 · DX24E 250,467.29",amount:500934.58,type:"Project",status:"แสดงราคาแยกเครื่อง"},
+{ref:"QA 6910133",customer:"บริษัท มอร์ ลอนดรี้ จำกัด",items:"TTD-HG1000",amount:400000,type:"Project",status:"ไม่ระบุ"},
+{ref:"QA 6903",customer:"บริษัท ซินเซียร์ เฟรช ฟู้ด",items:"SXT300",amount:null,type:"Project",status:"ยังไม่ระบุมูลค่า"},
+{ref:"QA 6904",customer:"Pepsi-Cola (Thai) Trading Co., Ltd.",items:"DX16E",amount:180000,type:"Project",status:"ไม่ระบุ"},
+{ref:"QA 6905019",customer:"ร้านซักสิ ซัก อบ รีด",items:"DX24G",amount:145000,type:"Pending",status:"PO รอสินเชื่ออนุมัติ · เดือน 2/70"},
+{ref:"QA 6911049",customer:"ศูนย์ฝึกอบรมเขต 3",items:"DX24E1",amount:210280.37,type:"Project",status:"ไม่ระบุ"},
+{ref:"",customer:"บริษัท สยามฟีด แอนด์ฟู้ด จำกัด",items:"PC60 · DX34E",amount:null,type:"Project",status:"ยังไม่ระบุมูลค่า"},
+{ref:"QA 6905020",customer:"หจก.ซีอาร์ดี เป่าขวด",items:"PC60 · DX24 · FI200.33",amount:null,type:"Project",status:"บรรทัดอ้างอิงซ้ำที่ไม่มีมูลค่าแยก"},
+{ref:"",customer:"โรงงานแปรรูปสุกรฉะเชิงเทรา CPF",items:"SXT220 · DX24",amount:500000,type:"Project",status:"ไม่ระบุ"},
+{ref:"",customer:"โรงงานแปรรูปสุกรพระพุทธบาท CPF",items:"SXT220 · DX24",amount:1500000,type:"Pending",status:"กำหนดเดือน 2/70"},
+{ref:"QA 6911025",customer:"โรงพยาบาลฟากท่า",items:"TTD-GDZ200",amount:401869.16,type:"Project",status:"ไม่ระบุ"},
+{ref:"QA 6912036",customer:"MAESTRO CONTROLS LTD.",site:"137 Pillars Suites & Residences · Bangkok",items:"ยังไม่ระบุรุ่น",amount:null,type:"Project",status:"ยังไม่ระบุมูลค่า"},
+{ref:"QA 6909058",customer:"บริษัท เอสเอไอซี มอเตอร์ - ซีพี จำกัด",items:"SVC",amount:20000,type:"SVC",status:"งานบริการ"},
+{ref:"QA 6909081",customer:"Thai President Foods Public Company Limited",items:"SVC",amount:20000,type:"SVC",status:"งานบริการ · เดือน 2/70"},
+{ref:"QA 6604044",customer:"ห้างหุ้นส่วนจำกัด เอพีพี เมด",items:"SXT220 · DX34E",amount:null,type:"Project",status:"หน้าโรงงาน · ยังไม่ระบุมูลค่า"},
+{ref:"",customer:"บริษัท เทพผดุงพร มะพร้าว จำกัด",site:"กะทิชาวเกาะ · นครปฐม",items:"SVC",amount:null,type:"SVC",status:"ยังไม่ระบุมูลค่า"},
+{ref:"",customer:"บริษัท เทพผดุงพรมะพร้าว จำกัด",site:"โรงงานแม่พลอย · นครปฐม",items:"SVC",amount:null,type:"SVC",status:"ยังไม่ระบุมูลค่า"},
+{ref:"",customer:"บริษัท ไทยเพรซิเดนท์ฟูดส์ จำกัด (มหาชน)",site:"ระยอง",items:"Website / Sales Target",amount:null,type:"Project",status:"เดือน 9/69 · ออกแบบเว็บไซต์ Sales Target"}
+];
+function renderProjects2027(){
+ const q=$('projectQ').value.trim().toLowerCase(),type=$('projectType').value,sort=$('projectSort').value;
+ let list=projects2027.filter(p=>{
+  const hay=[p.ref,p.customer,p.site,p.items,p.status,p.type].join(' ').toLowerCase();
+  return (!q||hay.includes(q))&&(!type||(type==='Unpriced'?p.amount==null:type==='Pending'?p.type==='Pending':p.type===type));
+ });
+ list.sort((a,b)=>sort==='name'?a.customer.localeCompare(b.customer,'th'):(b.amount??-1)-(a.amount??-1));
+ const priced=list.filter(p=>Number.isFinite(p.amount));
+ const total=priced.reduce((s,p)=>s+p.amount,0),project=priced.filter(p=>p.type!=='SVC').reduce((s,p)=>s+p.amount,0),svc=priced.filter(p=>p.type==='SVC').reduce((s,p)=>s+p.amount,0);
+ $('pTotal').textContent=fmt(total);$('pCount').textContent=num(projects2027.length);$('pMachine').textContent=fmt(project);$('pSvc').textContent=fmt(svc);
+ $('projectRows').innerHTML=list.map((p,i)=>'<tr><td class="rank">'+(i+1)+'</td><td><b>'+esc(p.ref||'—')+'</b></td><td><div class="name">'+esc(p.customer)+'</div><div class="sub">'+esc(p.site||'')+'</div></td><td><span class="badge">'+esc(p.type)+'</span><div class="sub">'+esc(p.items)+'</div></td><td>'+esc(p.status)+'</td><td class="money">'+(Number.isFinite(p.amount)?fmt(p.amount):'<span class="sub">ยังไม่ระบุ</span>')+'</td></tr>').join('')||'<tr><td colspan="6" class="empty">ไม่พบรายการ</td></tr>';
+ $('projectCount').textContent='แสดง '+num(list.length)+' จาก '+num(projects2027.length)+' รายการ';
+}
+
 function setView(view){
  document.querySelectorAll('.nav-link').forEach(b=>b.classList.toggle('active',b.dataset.view===view));document.querySelectorAll('.view-section').forEach(p=>p.classList.toggle('hidden',p.dataset.panel!==view));
- const titles={overview:["Sales Dashboard","ภาพรวมฐานข้อมูลลูกค้าและยอดขายจาก DATA COM"],customers:["Customer Database","ฐานข้อมูลลูกค้าและยอดซื้อสะสมรายบริษัท"],invoices:["Invoice History","ประวัติใบเปิด IV และยอดขายรายใบ"],products:["Products & Sales","สรุปยอดขายและจำนวนสินค้าตามรุ่น"],collection:["Collection Tracking","ติดตามสถานะและประวัติการเก็บเงิน"],commission:["Commission Center","สรุปคอมมิชชั่นตามข้อมูล DATA COM"],all:["All Sales Records","รายการขายทั้งหมดจากฐานข้อมูล"]};
+ const titles={overview:["Sales Dashboard","ภาพรวมฐานข้อมูลลูกค้าและยอดขายจาก DATA COM"],customers:["Customer Database","ฐานข้อมูลลูกค้าและยอดซื้อสะสมรายบริษัท"],invoices:["Invoice History","ประวัติใบเปิด IV และยอดขายรายใบ"],products:["Products & Sales","สรุปยอดขายและจำนวนสินค้าตามรุ่น"],collection:["Collection Tracking","ติดตามสถานะและประวัติการเก็บเงิน"],commission:["Commission Center","สรุปคอมมิชชั่นตามข้อมูล DATA COM"],projects:["PROJECT + SVC 2027","ติดตามโครงการขายและงานบริการประจำปี 2027"],all:["All Sales Records","รายการขายทั้งหมดจากฐานข้อมูล"]};
  const t=titles[view]||titles.overview;$('pageTitle').textContent=t[0];$('pageSubtitle').textContent=t[1];
 }
 function showCustomer(c){
@@ -398,7 +491,7 @@ $('confirmImport').addEventListener('click',saveImport);
 $('cancelImport').addEventListener('click',()=>{pendingRows=[];$('importPanel').classList.add('hidden');$('file').value=''});
 document.querySelectorAll('.nav-link').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
  setView('overview');
- $('q').addEventListener('input',render);$('sort').addEventListener('change',render);
+ $('q').addEventListener('input',render);$('sort').addEventListener('change',render);$('projectQ').addEventListener('input',renderProjects2027);$('projectType').addEventListener('change',renderProjects2027);$('projectSort').addEventListener('change',renderProjects2027);
 $('refresh').addEventListener('click',async()=>{try{await refreshData()}catch(e){$('notice').textContent='รีเฟรชไม่สำเร็จ: '+e.message}});
 $('backup').addEventListener('click',exportBackup);
 $('close').addEventListener('click',()=>$('modal').classList.remove('open'));
