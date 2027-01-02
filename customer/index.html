@@ -184,7 +184,7 @@ td{padding:13px 12px;border-bottom:1px solid #edf1f4;font-size:12px;color:#2b3b5
 <section id="loginSection" class="wrap hidden"><div class="login-wrap"><div class="eyebrow">SECURE CUSTOMER DATABASE</div><h2>เข้าสู่ระบบ</h2><p>ข้อมูลลูกค้าจะเปิดให้เฉพาะบัญชีที่ได้รับอนุญาตเท่านั้น</p><form id="loginForm"><div class="field"><label for="email">อีเมล</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">รหัสผ่าน</label><input id="password" type="password" autocomplete="current-password" required></div><button id="loginButton" class="btn" type="submit" style="width:100%">เข้าสู่ระบบ</button></form><div id="loginMessage" class="alert hidden"></div></div></section>
 <div id="appSection" class="app-shell hidden">
 <aside class="sidebar"><div class="side-brand"><div class="side-mark">TL</div><div><b>TL LAUNDRY</b><small>MASTER CUSTOMER REPORT</small></div></div><div class="side-caption">WORKSPACE</div><nav class="side-nav" aria-label="เมนูรายงาน">
-<button class="nav-link active" data-view="overview"><span>▦</span> ภาพรวม Dashboard</button><button class="nav-link" data-view="customers"><span>♙</span> ฐานข้อมูลลูกค้า</button><button class="nav-link" data-view="invoices"><span>▤</span> ประวัติใบ IV</button><button class="nav-link" data-view="products"><span>▣</span> สินค้าและยอดขาย</button><button class="nav-link" data-view="collection"><span>฿</span> ติดตามการเก็บเงิน</button><button class="nav-link" data-view="commission"><span>◇</span> Commission Center</button><button class="nav-link" data-view="projects"><span>▥</span> SALES TARGET</button><button class="nav-link" data-view="crm"><span>♙</span> CustomerFlow & Service</button><button class="nav-link" data-view="all"><span>☷</span> รายการทั้งหมด</button></nav><div class="side-foot"><span class="status-dot"></span> เชื่อมต่อฐานข้อมูลออนไลน์</div></aside>
+<button class="nav-link active" data-view="overview"><span>▦</span> ภาพรวม Dashboard</button><button class="nav-link" data-view="customers"><span>♙</span> ฐานข้อมูลลูกค้า</button><button class="nav-link" data-view="invoices"><span>▤</span> ประวัติใบ IV</button><button class="nav-link" data-view="products"><span>▣</span> สินค้าและยอดขาย</button><button class="nav-link" data-view="collection"><span>฿</span> ติดตามการเก็บเงิน</button><button class="nav-link" data-view="commission"><span>◇</span> Commission Center</button><button class="nav-link" data-view="projects"><span>▥</span> SALES TARGET</button><button class="nav-link" data-view="crm"><span>♙</span> CustomerFlow & Service</button><button class="nav-link" data-view="price"><span>฿</span> Product Price</button><button class="nav-link" data-view="all"><span>☷</span> รายการทั้งหมด</button></nav><div class="side-foot"><span class="status-dot"></span> เชื่อมต่อฐานข้อมูลออนไลน์</div></aside>
 <div class="workspace"><div class="topbar"><div><div class="eyebrow">TL LAUNDRY · SALES INTELLIGENCE</div><h1 id="pageTitle">Sales Dashboard</h1><p id="pageSubtitle">ภาพรวมฐานข้อมูลลูกค้าและยอดขายจาก DATA COM</p></div><div class="top-actions"><span class="updated-pill">อัปเดตจากไฟล์ต้นฉบับ</span><button id="refresh" class="btn light">รีเฟรช</button><button id="backup" class="btn light">สำรอง CSV</button><button id="upload" class="btn">อัปเดตจาก Excel</button><button id="logout" class="btn light">ออกจากระบบ</button><input id="file" type="file" accept=".xlsx,.xls" hidden></div></div>
 <main class="dashboard-content"><div id="notice" class="notice">กำลังโหลดข้อมูล...</div>
 <section class="view-section" data-panel="overview"><div class="stats stats-four">
@@ -237,7 +237,21 @@ td{padding:13px 12px;border-bottom:1px solid #edf1f4;font-size:12px;color:#2b3b5
 <div class="table-scroll"><table class="cf-table"><thead><tr><th>DATE</th><th>CUSTOMER</th><th>SERVICE TYPE</th><th>MODEL</th><th>DETAIL</th><th>STATUS</th><th>STAFF</th></tr></thead><tbody id="crmServiceRows"></tbody></table></div>
 </div>
 <div class="cf-foot">TL LAUNDRY · Unified Customer Database · ข้อมูลเชื่อมต่อจาก Supabase</div>
-</div></section></section><section class="view-section hidden" data-panel="all"><section class="panel data-panel"><div class="panel-title"><h2>รายการขายทั้งหมด</h2><span id="allCount">0 รายการ</span></div><div class="table-scroll"><table><thead><tr><th>วันที่</th><th>เลขที่ IV</th><th>รหัสลูกค้า</th><th>ชื่อลูกค้า</th><th>รหัสสินค้า</th><th>รายการสินค้า</th><th>จำนวน</th><th>ยอดรวม VAT</th></tr></thead><tbody id="allRowsTable"><tr><td colspan="8" class="empty">ยังไม่มีข้อมูล</td></tr></tbody></table></div></section></section>
+</div></section></section><section class="view-section hidden" data-panel="price">
+<div class="cf-head"><div><div class="cf-crumb">WORKSPACE <span>/</span> PRODUCT DATABASE</div><h2>Product Price</h2><p>ฐานข้อมูลสินค้าและราคากลางจากไฟล์ Product Price</p></div><div class="cf-head-tag" id="priceCount">กำลังโหลดข้อมูล…</div></div>
+<div class="cf-stats">
+<div class="cf-stat"><span>รายการสินค้า</span><strong id="priceTotal">—</strong><small>รายการในฐานข้อมูล</small></div>
+<div class="cf-stat"><span>แบรนด์</span><strong id="priceBrands">—</strong><small>แบรนด์ที่มีข้อมูล</small></div>
+<div class="cf-stat"><span>รุ่นสินค้า</span><strong id="priceModels">—</strong><small>รุ่นที่ไม่ซ้ำ</small></div>
+<div class="cf-stat"><span>รหัส Part No.</span><strong id="priceParts">—</strong><small>รหัสที่ไม่ซ้ำ</small></div>
+</div>
+<section class="cf-panel">
+<div class="cf-controls"><input id="priceSearch" placeholder="ค้นหา Part No. / แบรนด์ / รุ่น / รายละเอียด"><select id="priceMachine"><option value="">ทุกประเภทเครื่อง</option></select><select id="priceBrand"><option value="">ทุกแบรนด์</option></select><button class="cf-clear" id="priceClear">ล้างตัวกรอง</button><button class="btn" id="priceImportBtn">นำเข้า / อัปเดต Excel</button><input id="priceFile" type="file" accept=".xlsx,.xls" hidden></div>
+<div class="cf-resultline"><span id="priceResult">0 รายการ</span><span>แสดงราคาทั้ง 4 ระดับ</span></div>
+<div class="table-scroll"><table class="cf-table" style="min-width:1180px"><thead><tr><th>Part No.</th><th>ประเภท</th><th>แบรนด์</th><th>รุ่น</th><th>Capacity</th><th>หน้าโรงงาน</th><th>Accept Com 1%</th><th>Net Com 2%</th><th>Price List Com 3%</th><th>รายละเอียด</th></tr></thead><tbody id="priceRows"><tr><td colspan="10" class="empty">กำลังโหลดข้อมูล…</td></tr></tbody></table></div>
+<div class="cf-foot" id="priceFoot">ข้อมูลราคาสินค้าใช้ภายในระบบ TL LAUNDRY</div>
+</section>
+</section>\n<section class="view-section hidden" data-panel="all"><section class="panel data-panel"><div class="panel-title"><h2>รายการขายทั้งหมด</h2><span id="allCount">0 รายการ</span></div><div class="table-scroll"><table><thead><tr><th>วันที่</th><th>เลขที่ IV</th><th>รหัสลูกค้า</th><th>ชื่อลูกค้า</th><th>รหัสสินค้า</th><th>รายการสินค้า</th><th>จำนวน</th><th>ยอดรวม VAT</th></tr></thead><tbody id="allRowsTable"><tr><td colspan="8" class="empty">ยังไม่มีข้อมูล</td></tr></tbody></table></div></section></section>
 <div id="importPanel" class="preview hidden"><div><b>ตรวจสอบไฟล์ก่อนบันทึก</b></div><p id="previewText"></p><div class="toolbar-right"><button id="cancelImport" class="btn light">ยกเลิก</button><button id="confirmImport" class="btn">ยืนยันอัปเดตฐานข้อมูล</button></div><div id="progressText" class="sub"></div><div class="progress"><span id="progressBar"></span></div></div>
 </main></div></div>
 <div class="modal-bg" id="modal"><div class="modal">
@@ -250,7 +264,7 @@ td{padding:13px 12px;border-bottom:1px solid #edf1f4;font-size:12px;color:#2b3b5
 <script src="./config.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-let db=null,user=null,allRows=[],customers=[],pendingRows=[],crmCustomers=[],crmServices=[];
+let db=null,user=null,allRows=[],customers=[],pendingRows=[],crmCustomers=[],crmServices=[],productPrices=[],pendingPriceRows=[];
 const fmt=n=>new Intl.NumberFormat('th-TH',{style:'currency',currency:'THB',maximumFractionDigits:2}).format(Number(n)||0);
 const num=n=>new Intl.NumberFormat('th-TH').format(Number(n)||0);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -513,9 +527,48 @@ function setCustomerFlowTab(tab){
  document.querySelectorAll('.cf-tab').forEach(b=>b.classList.toggle('active',b.dataset.cfTab===tab));
 }
 
-function setView(view){
+
+async function loadProductPrices(){
+ const {data,error}=await db.from('product_prices').select('item,part_no,machine,detail_machine,description_mc,brand,model,capacity,factory_price,accept_com1,net_com2,price_list_com3,product_file,picture,update_note').order('item').limit(5000);
+ if(error)throw error;productPrices=data||[];renderProductPrices();
+}
+function renderProductPrices(){
+ const unique=(k)=>[...new Set(productPrices.map(x=>x[k]).filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),'th'));
+ const fill=(id,values,label)=>{const el=$(id);if(!el)return;const old=el.value;el.innerHTML='<option value="">'+label+'</option>'+values.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');if(values.includes(old))el.value=old;};
+ fill('priceMachine',unique('machine'),'ทุกประเภทเครื่อง');fill('priceBrand',unique('brand'),'ทุกแบรนด์');
+ $('priceTotal').textContent=num(productPrices.length);$('priceBrands').textContent=num(unique('brand').length);
+ $('priceModels').textContent=num(new Set(productPrices.map(x=>x.model).filter(Boolean)).size);
+ $('priceParts').textContent=num(new Set(productPrices.map(x=>x.part_no).filter(Boolean)).size);
+ $('priceCount').textContent=num(productPrices.length)+' รายการสินค้า';
+ const q=($('priceSearch').value||'').trim().toLowerCase(),machine=$('priceMachine').value,brand=$('priceBrand').value;
+ const rows=productPrices.filter(x=>(!q||[x.part_no,x.machine,x.detail_machine,x.description_mc,x.brand,x.model,x.capacity].join(' ').toLowerCase().includes(q))&&(!machine||x.machine===machine)&&(!brand||x.brand===brand));
+ $('priceResult').textContent='พบ '+num(rows.length)+' รายการ';
+ $('priceRows').innerHTML=rows.slice(0,500).map(x=>'<tr><td><b>'+esc(x.part_no||'—')+'</b></td><td>'+esc(x.machine||'—')+'</td><td>'+esc(x.brand||'—')+'</td><td><b>'+esc(x.model||'—')+'</b><div class="sub">'+esc(x.detail_machine||'')+'</div></td><td>'+esc(x.capacity||'—')+'</td><td class="money">'+(x.factory_price==null?'—':fmt(x.factory_price))+'</td><td class="money">'+(x.accept_com1==null?'—':fmt(x.accept_com1))+'</td><td class="money">'+(x.net_com2==null?'—':fmt(x.net_com2))+'</td><td class="money">'+(x.price_list_com3==null?'—':fmt(x.price_list_com3))+'</td><td>'+esc(x.description_mc||'—')+'</td></tr>').join('')||'<tr><td colspan="10" class="empty">ไม่พบข้อมูลสินค้า</td></tr>';
+ $('priceFoot').textContent=rows.length>500?'แสดง 500 รายการแรกจาก '+num(rows.length)+' รายการ · ใช้ช่องค้นหาเพื่อจำกัดผลลัพธ์':'TL LAUNDRY · Product Price Database';
+}
+async function readProductPriceFile(file){
+ const wb=XLSX.read(await file.arrayBuffer(),{type:'array'}),ws=wb.Sheets['Product price'];
+ if(!ws)throw Error('ไม่พบชีต Product price');
+ const data=XLSX.utils.sheet_to_json(ws,{defval:null,raw:true});
+ if(!data.length)throw Error('ไม่พบรายการสินค้าในชีต');
+ pendingPriceRows=data.map(r=>({item:Number(r.Item),part_no:clean(r['Part No'])||null,machine:clean(r.Machine)||null,detail_machine:clean(r['Detail Machine '])||null,description_mc:clean(r['Description M/C'])||null,brand:clean(r.Brand)||null,model:clean(r['Model '])||null,capacity:clean(r.Capacity)||null,factory_price:r['ซื้อหน้าโรงงานcom1%']==null?null:toNum(r['ซื้อหน้าโรงงานcom1%']),accept_com1:r['accept com1%']==null?null:toNum(r['accept com1%']),net_com2:r['net com2%']==null?null:toNum(r['net com2%']),price_list_com3:r['price list com3%']==null?null:toNum(r['price list com3%']),product_file:clean(r['Product File'])||null,picture:clean(r.Picture)||null,update_note:clean(r.update)||null,updated_at:new Date().toISOString()})).filter(x=>Number.isInteger(x.item)&&x.item>0);
+ if(!pendingPriceRows.length)throw Error('ไม่พบ Item ที่ถูกต้อง');
+ const yes=confirm('พบ '+num(pendingPriceRows.length)+' รายการ ต้องการนำเข้า/อัปเดตฐานข้อมูล Product Price หรือไม่? รายการเดิมจะอัปเดตตาม Item และรายการใหม่จะเพิ่มเข้าไป');
+ if(!yes){pendingPriceRows=[];return;}
+ const batch=100;
+ try{
+  for(let i=0;i<pendingPriceRows.length;i+=batch){
+   const {error}=await db.from('product_prices').upsert(pendingPriceRows.slice(i,i+batch),{onConflict:'item'});
+   if(error)throw error;
+   $('priceFoot').textContent='กำลังบันทึก '+num(Math.min(i+batch,pendingPriceRows.length))+' / '+num(pendingPriceRows.length)+' รายการ';
+  }
+  $('notice').textContent='นำเข้า Product Price สำเร็จ '+num(pendingPriceRows.length)+' รายการ';
+  pendingPriceRows=[];await loadProductPrices();
+ }catch(e){$('notice').textContent='นำเข้า Product Price ไม่สำเร็จ: '+e.message;throw e;}
+}
+\nfunction setView(view){
  document.querySelectorAll('.nav-link').forEach(b=>b.classList.toggle('active',b.dataset.view===view));document.querySelectorAll('.view-section').forEach(p=>p.classList.toggle('hidden',p.dataset.panel!==view));
- const titles={overview:["Sales Dashboard","ภาพรวมฐานข้อมูลลูกค้าและยอดขายจาก DATA COM"],customers:["Customer Database","ฐานข้อมูลลูกค้าและยอดซื้อสะสมรายบริษัท"],invoices:["Invoice History","ประวัติใบเปิด IV และยอดขายรายใบ"],products:["Products & Sales","สรุปยอดขายและจำนวนสินค้าตามรุ่น"],collection:["Collection Tracking","ติดตามสถานะและประวัติการเก็บเงิน"],commission:["Commission Center","สรุปคอมมิชชั่นตามข้อมูล DATA COM"],projects:["SALES TARGET","ติดตามโครงการขายและงานบริการประจำปี 2027"],crm:["CustomerFlow & Service","ฐานข้อมูลลูกค้าและประวัติงานบริการ"],all:["All Sales Records","รายการขายทั้งหมดจากฐานข้อมูล"]};
+ const titles={overview:["Sales Dashboard","ภาพรวมฐานข้อมูลลูกค้าและยอดขายจาก DATA COM"],customers:["Customer Database","ฐานข้อมูลลูกค้าและยอดซื้อสะสมรายบริษัท"],invoices:["Invoice History","ประวัติใบเปิด IV และยอดขายรายใบ"],products:["Products & Sales","สรุปยอดขายและจำนวนสินค้าตามรุ่น"],collection:["Collection Tracking","ติดตามสถานะและประวัติการเก็บเงิน"],commission:["Commission Center","สรุปคอมมิชชั่นตามข้อมูล DATA COM"],projects:["SALES TARGET","ติดตามโครงการขายและงานบริการประจำปี 2027"],crm:["CustomerFlow & Service","ฐานข้อมูลลูกค้าและประวัติงานบริการ"],price:["Product Price","ฐานข้อมูลสินค้าและราคากลาง"],all:["All Sales Records","รายการขายทั้งหมดจากฐานข้อมูล"]};
  const t=titles[view]||titles.overview;$('pageTitle').textContent=t[0];$('pageSubtitle').textContent=t[1];
 }
 function showCustomer(c){
@@ -527,7 +580,7 @@ function showCustomer(c){
 }
 async function refreshData(){
  $('notice').textContent='กำลังโหลดข้อมูลจากฐานข้อมูลออนไลน์...';
- allRows=await readAllRows();await Promise.all([loadProjects2027(),loadCustomerFlow()]);render();
+ allRows=await readAllRows();await Promise.all([loadProjects2027(),loadCustomerFlow(),loadProductPrices()]);render();
  $('notice').textContent=allRows.length?'เชื่อมต่อฐานข้อมูลแล้ว · '+num(allRows.length)+' รายการขายถูกเก็บไว้ในระบบออนไลน์':'เชื่อมต่อฐานข้อมูลแล้ว · ยังไม่มีข้อมูล กรุณานำเข้าไฟล์ Excel ครั้งแรก';
 }
 function excelDateParts(value){
@@ -659,7 +712,7 @@ document.querySelectorAll('.nav-link').forEach(b=>b.addEventListener('click',()=
  $('q').addEventListener('input',render);$('sort').addEventListener('change',render);$('projectQ').addEventListener('input',renderProjects2027);$('projectType').addEventListener('change',renderProjects2027);$('projectSort').addEventListener('change',renderProjects2027);$('crmSearch').addEventListener('input',renderCustomerFlow);
 $('cfIndustry').addEventListener('change',renderCustomerFlow);$('cfProvince').addEventListener('change',renderCustomerFlow);
 $('cfProvinceDashboard').addEventListener('click',e=>{const b=e.target.closest('[data-province]');if(!b)return;$('cfProvince').value=$('cfProvince').value===b.dataset.province?'':b.dataset.province;renderCustomerFlow();});
-$('cfServiceSearch').addEventListener('input',renderCustomerFlow);$('cfServiceType').addEventListener('change',renderCustomerFlow);$('cfServiceStatus').addEventListener('change',renderCustomerFlow);
+$('priceSearch').addEventListener('input',renderProductPrices);$('priceMachine').addEventListener('change',renderProductPrices);$('priceBrand').addEventListener('change',renderProductPrices);$('priceClear').addEventListener('click',()=>{$('priceSearch').value='';$('priceMachine').value='';$('priceBrand').value='';renderProductPrices();});$('priceImportBtn').addEventListener('click',()=>$('priceFile').click());$('priceFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{await readProductPriceFile(f)}catch(err){alert('นำเข้าไฟล์ไม่สำเร็จ: '+err.message)}finally{e.target.value=''}});\n$('cfServiceSearch').addEventListener('input',renderCustomerFlow);$('cfServiceType').addEventListener('change',renderCustomerFlow);$('cfServiceStatus').addEventListener('change',renderCustomerFlow);
 $('cfClear').addEventListener('click',()=>{$('crmSearch').value='';$('cfIndustry').value='';$('cfProvince').value='';renderCustomerFlow();});
 $('cfServiceClear').addEventListener('click',()=>{$('cfServiceSearch').value='';$('cfServiceType').value='';$('cfServiceStatus').value='';renderCustomerFlow();});
 document.querySelectorAll('.cf-tab').forEach(b=>b.addEventListener('click',()=>setCustomerFlowTab(b.dataset.cfTab)));
