@@ -6,6 +6,7 @@ CustomerFlow now uses the existing TL LAUNDRY Supabase project instead of browse
 - crm_customers: shared customer directory, industry, province, status and notes.
 - crm_service_records: imported Daily Action / JDS service history (read-only in the browser UI).
 - customer_sales: existing Jane Top Customer sales table, read to show invoice and product purchase history alongside each customer.
+- customer_code: optional unique customer-code mapping in CRM; add the correct code to a customer record to link that customer's sales. Existing names currently have no exact matches, so the app does not guess or attach sales to the wrong customer.
 - Authentication: Supabase Auth, using the shared public client configuration in ../customer/config.js.
 - Authorization: RLS policies call the existing private.is_allowed_customer_user() allowlist function.
 
